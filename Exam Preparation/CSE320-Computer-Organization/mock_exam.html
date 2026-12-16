@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE320 Computer Organization: Mock Final Exam</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1f23; --muted:#5d6470; --line:#dcdad3;
+  --accent:#2f5bd3; --accent-soft:#e7edfc; --flag:#b4541a; --flag-soft:#fbeee3;
+  --sol:#f1f7ef; --sol-line:#9cc48f; --code:#f2f1ec; --input:#fffdf8;
+}
+[data-theme="dark"]{
+  --bg:#15171b; --card:#1d2026; --ink:#e6e7ea; --muted:#9aa1ad; --line:#323640;
+  --accent:#86a5ff; --accent-soft:#232c45; --flag:#f0a06a; --flag-soft:#3a2a1f;
+  --sol:#1c2a1d; --sol-line:#4f7d47; --code:#24272e; --input:#191c21;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+code,pre,.mono,input.cell,textarea{font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:980px;margin:0 auto;padding:.55rem 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.topbar h1{font-size:1rem;margin:0 .6rem 0 0;white-space:nowrap}
+.topbar nav{display:flex;gap:.25rem;flex-wrap:wrap}
+.topbar nav a{font-size:.82rem;text-decoration:none;color:var(--ink);padding:.15rem .5rem;border-radius:6px;border:1px solid var(--line)}
+.topbar nav a:hover{background:var(--accent-soft)}
+.spacer{flex:1}
+button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:7px;padding:.3rem .7rem}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="dark"] button.primary{color:#10131a}
+.timer{font-variant-numeric:tabular-nums;font-size:.9rem;padding:.2rem .5rem;border:1px solid var(--line);border-radius:7px}
+.progress{font-size:.82rem;color:var(--muted)}
+main{max-width:980px;margin:0 auto;padding:1.2rem 1rem 5rem}
+.intro,.q,.sec-head{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.intro{padding:1.1rem 1.3rem;margin-bottom:1.4rem}
+.intro h2{margin:.1rem 0 .4rem;font-size:1.35rem}
+.intro p{margin:.4rem 0}
+table{border-collapse:collapse;width:100%;margin:.5rem 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.3rem .45rem;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600}
+.sec-head{padding:.9rem 1.2rem;margin:2.2rem 0 1rem;border-left:5px solid var(--accent)}
+.sec-head h2{margin:0;font-size:1.25rem}
+.sec-head .meta{color:var(--muted);font-size:.9rem}
+.q{padding:1rem 1.2rem;margin:0 0 1rem}
+.qhead{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
+.qid{font-weight:700;font-size:1.02rem}
+.badge{font-size:.75rem;padding:.08rem .45rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.pts{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.badge.flag{background:var(--flag-soft);color:var(--flag);border-color:transparent}
+.prompt p{margin:.35rem 0}
+pre{background:var(--code);padding:.6rem .8rem;border-radius:8px;overflow-x:auto;font-size:.88rem;line-height:1.45;margin:.5rem 0}
+code{background:var(--code);padding:0 .25rem;border-radius:4px;font-size:.9em}
+pre code{background:none;padding:0}
+.mcq label{display:block;padding:.25rem .5rem;border-radius:7px;cursor:pointer}
+.mcq label:hover{background:var(--accent-soft)}
+.mcq input{margin-right:.5rem}
+textarea{width:100%;min-height:90px;margin-top:.6rem;padding:.55rem .65rem;border:1px solid var(--line);border-radius:8px;
+  background:var(--input);color:var(--ink);font-size:.88rem;line-height:1.45;resize:vertical}
+textarea.tall{min-height:170px}
+input.cell{width:100%;min-width:3.2rem;border:1px solid var(--line);border-radius:5px;padding:.15rem .3rem;background:var(--input);
+  color:var(--ink);font-size:.85rem}
+.fill td{padding:.2rem .25rem}
+.fill td:first-child{white-space:nowrap;font-size:.86rem}
+.scroll{overflow-x:auto}
+.actions{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+.sol{margin-top:.7rem;background:var(--sol);border:1px solid var(--sol-line);border-radius:9px;padding:.7rem 1rem}
+.sol h4{margin:.2rem 0 .4rem;font-size:.95rem}
+.sol p{margin:.35rem 0}
+.why{font-size:.9rem;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted)}
+.ok{color:#2c8a3e;font-weight:600}
+[data-theme="dark"] .ok{color:#7fd38f}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal.show{display:flex}
+.modal .box{background:var(--card);border-radius:12px;max-width:760px;width:100%;padding:1rem 1.2rem;border:1px solid var(--line)}
+.modal textarea{min-height:320px}
+@media print{.topbar,.actions,.sol{display:none!important}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <h1>CSE320 · Mock Final</h1>
+  <nav>
+    <a href="../index.html#cse320" title="Back to the study hub">⌂ Study Hub</a>
+    <a href="#secA">A · 1.1</a><a href="#secB">B · 1.2</a><a href="#secC">C · 2.1</a>
+    <a href="#secD">D · 2.2</a><a href="#secE">E · 2.3</a><a href="#secX">Extra</a><a href="test_bank.html" style="font-weight:600">Test Bank →</a>
+  </nav>
+  <span class="spacer"></span>
+  <span class="progress" id="progress"></span>
+  <span class="timer" id="timer" title="Countdown timer">120:00</span>
+  <button id="timerBtn">Start</button>
+  <button id="exportBtn" class="primary" title="Collect all your answers as text to paste back for grading">Export answers</button>
+  <button id="resetBtn">Reset answers</button>
+  <button id="themeBtn" title="Toggle light/dark">◐</button>
+</div></div>
+
+<main>
+
+<section class="intro">
+  <h2>Mock Final Exam: Computer Organization (CSE320)</h2>
+  <p><b>Total: 40 points</b>. The points match the final exam breakdown. Calculations, encodings, traces and datapath/pipeline problems make up most of the exam. The style follows the midterm: short MCQs, then fill-in tables and worked problems.</p>
+  <table>
+    <tr><th>Section</th><th>Learning outcome (from breakdown)</th><th>Points</th><th>Time guide*</th><th>Main sources</th></tr>
+    <tr><td><a href="#secA">A</a></td><td>1.1 Architecture &amp; organization of computing systems</td><td>3</td><td>~9 min</td><td>Ch1</td></tr>
+    <tr><td><a href="#secB">B</a></td><td>1.2 Program execution, instruction format &amp; instruction cycle</td><td>5</td><td>~15 min</td><td>Ch2 §2.5, 2.10 · Ch4 §4.1–4.3</td></tr>
+    <tr><td><a href="#secC">C</a></td><td>2.1 Application-level use of components to execute a program</td><td>14</td><td>~42 min</td><td>Ch1 perf · Ch2 MIPS · Ch3 · Ch5</td></tr>
+    <tr><td><a href="#secD">D</a></td><td>2.2 Analyze a microprocessor (datapath &amp; control)</td><td>9</td><td>~27 min</td><td>Ch4 §4.3–4.8</td></tr>
+    <tr><td><a href="#secE">E</a></td><td>2.3 Design a microprocessor (datapath &amp; control)</td><td>9</td><td>~27 min</td><td>Ch4 Ex Q5–Q8, 4.2 · B.5 ALU</td></tr>
+  </table>
+  <p class="note">*The breakdown doesn't give the exam duration, so the time guide assumes 120 minutes (about 3 min per point). Use the timer in the top bar if you want to work under exam conditions.</p>
+  <p class="note"><span class="badge flag">★ flagged</span> marks a question built from something you highlighted, circled or solved by hand in your slides. The slide reference is included. Solutions are hidden until you press <i>Show solution</i>. Your answers save automatically in this browser. <b>Export answers</b> copies everything you wrote so you can paste it back into the chat for grading.</p>
+</section>
+
+<!-- ============================ SECTION A ============================ -->
+<div class="sec-head" id="secA"><h2>Section A: Architecture &amp; Organization</h2>
+<div class="meta">LO 1.1 · 3 points · ~9 min · MCQ (1 pt each)</div></div>
+
+<article class="q" id="A1">
+  <div class="qhead"><span class="qid">A1</span><span class="badge pts">1 pt</span><span class="badge flag">★ Ch1 p15 Eight Great Ideas · Ch4 p42–44</span></div>
+  <div class="prompt"><p><b>The 5-stage MIPS processor overlaps the IF, ID, EX, MEM and WB steps of different instructions. Which of the Eight Great Ideas does this apply most directly?</b></p></div>
+  <div class="mcq" data-k="A1">
+    <label><input type="radio" name="A1" value="A">A. Performance via parallelism</label>
+    <label><input type="radio" name="A1" value="B">B. Performance via pipelining</label>
+    <label><input type="radio" name="A1" value="C">C. Hierarchy of memories</label>
+    <label><input type="radio" name="A1" value="D">D. Performance via prediction</label>
+  </div>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p><b>Answer: B.</b> Pipelining splits the work into stages and overlaps them, like an assembly line. Parallelism means doing several whole tasks at the same time on several units, such as multiple cores. Prediction is the idea behind branch prediction, which is a different topic.</p></div>
+</article>
+
+<article class="q" id="A2">
+  <div class="qhead"><span class="qid">A2</span><span class="badge pts">1 pt</span><span class="badge flag">★ Ch1 p21 Pool Question (boxed)</span></div>
+  <div class="prompt"><p><b>Which sequence correctly describes how a C program becomes something the hardware can execute directly?</b></p></div>
+  <div class="mcq" data-k="A2">
+    <label><input type="radio" name="A2" value="A">A. C → (assembler) → machine language → (compiler) → assembly language</label>
+    <label><input type="radio" name="A2" value="B">B. C → (compiler) → machine language → (assembler) → assembly language</label>
+    <label><input type="radio" name="A2" value="C">C. C → (compiler) → assembly language → (assembler) → machine language</label>
+    <label><input type="radio" name="A2" value="D">D. C → (operating system) → assembly language → (compiler) → binary</label>
+  </div>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p><b>Answer: C.</b> The compiler translates the high-level language into assembly (Level 5 → 4). The assembler then translates assembly into machine language, with a one-to-one correspondence to binary instructions. You boxed "Machine language program" in the poll question.</p></div>
+</article>
+
+<article class="q" id="A3">
+  <div class="qhead"><span class="qid">A3</span><span class="badge pts">1 pt</span><span class="badge flag">★ Ch1 p18–20 Programmer's view levels</span></div>
+  <div class="prompt"><p><b>In the programmer's view of a computer system, which level is the interface between software and hardware, where machine instructions, registers and memory are exposed?</b></p></div>
+  <div class="mcq" data-k="A3">
+    <label><input type="radio" name="A3" value="A">A. Level 1: Microarchitecture</label>
+    <label><input type="radio" name="A3" value="B">B. Level 2: Instruction Set Architecture</label>
+    <label><input type="radio" name="A3" value="C">C. Level 3: Operating System</label>
+    <label><input type="radio" name="A3" value="D">D. Level 4: Assembly Language</label>
+  </div>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p><b>Answer: B.</b> The ISA (Level 2) specifies how the processor functions and exposes instructions, registers and memory. Microarchitecture (Level 1) <i>implements</i> the ISA with digital logic and controls execution of the Level 2 instructions.</p></div>
+</article>
+
+<!-- ============================ SECTION B ============================ -->
+<div class="sec-head" id="secB"><h2>Section B: Program Execution, Instruction Format &amp; Cycle</h2>
+<div class="meta">LO 1.2 · 5 points · ~15 min</div></div>
+
+<article class="q" id="B1">
+  <div class="qhead"><span class="qid">B1</span><span class="badge pts">1 pt</span><span class="badge flag">★ Ch2 p40 I-format · Ch4 p28 "write for R-type and load"</span></div>
+  <div class="prompt"><p><b>For the I-format instruction <code>lw $t0, 32($s3)</code>, which field holds the number of the register that is <u>written</u>, and what is its value?</b></p></div>
+  <div class="mcq" data-k="B1">
+    <label><input type="radio" name="B1" value="A">A. rs = 19</label>
+    <label><input type="radio" name="B1" value="B">B. rt = 8</label>
+    <label><input type="radio" name="B1" value="C">C. rd = 8</label>
+    <label><input type="radio" name="B1" value="D">D. rt = 19</label>
+  </div>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p><b>Answer: B.</b> I-format is <code>op | rs | rt | immediate</code>. For loads, <b>rt is the destination</b> ($t0 = register 8) and rs is the base register ($s3 = 19). I-format has no rd field, which is why the datapath needs the <b>RegDst</b> mux (rd for R-type, rt for lw).</p>
+  <p class="why">Full encoding: 35 | 19 | 8 | 32 → <code>0x8E680020</code>.</p></div>
+</article>
+
+<article class="q" id="B2">
+  <div class="qhead"><span class="qid">B2</span><span class="badge pts">1 pt</span><span class="badge flag">★ Midterm Q18 formula · Ch2 p66 · Ch4 p21–22</span></div>
+  <div class="prompt"><p><b>In the single-cycle datapath, how is the branch target address of <code>beq</code> computed?</b></p></div>
+  <div class="mcq" data-k="B2">
+    <label><input type="radio" name="B2" value="A">A. PC + offset</label>
+    <label><input type="radio" name="B2" value="B">B. PC + (offset × 4)</label>
+    <label><input type="radio" name="B2" value="C">C. (PC + 4) + (sign-extended offset × 4)</label>
+    <label><input type="radio" name="B2" value="D">D. {(PC+4)[31:28], offset, 00}</label>
+  </div>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p><b>Answer: C.</b> The offset is sign-extended to 32 bits, shifted left 2 (word → byte offset) and added to PC + 4, because PC is already incremented during fetch. Option D is <b>jump</b> (pseudo-direct) addressing.</p></div>
+</article>
+
+<article class="q" id="B3">
+  <div class="qhead"><span class="qid">B3</span><span class="badge pts">3 pts</span><span class="badge flag">★ Midterm Q18 style · Ch2 p60 jal/jr trace · p66–69</span></div>
+  <div class="prompt">
+    <p><b>Consider the MIPS code below (addresses in decimal, as on the midterm). Fill in the machine-code fields (decimal) for the missing instructions. Then give the final values of <code>$ra</code>, <code>$v0</code> and <code>$t2</code> when the program reaches <code>Done</code>. Assume all other registers start at 0.</b></p>
+    <table>
+      <tr><th>MIPS code</th><th>Address</th><th>Text segment (fields, decimal)</th></tr>
+      <tr><td><code>Main: addi $a0, $zero, 3</code></td><td>00400</td><td class="mono">8 | 0 | 4 | 3 &nbsp;(given)</td></tr>
+      <tr><td><code>jal  Proc</code></td><td>00404</td><td>① ?</td></tr>
+      <tr><td><code>bne  $v0, $zero, Done</code></td><td>00408</td><td>② ?</td></tr>
+      <tr><td><code>sub  $t2, $t1, $t0</code></td><td>00412</td><td>③ ?</td></tr>
+      <tr><td><code>j    Done</code></td><td>00416</td><td>④ ?</td></tr>
+      <tr><td>…</td><td>00420</td><td></td></tr>
+      <tr><td><code>Done: …</code></td><td>00432</td><td></td></tr>
+      <tr><td><code>Proc: sll $v0, $a0, 2</code></td><td>00500</td><td>⑤ ?</td></tr>
+      <tr><td><code>jr   $ra</code></td><td>00504</td><td class="mono">0 | 31 | 0 | 0 | 0 | 8 &nbsp;(given)</td></tr>
+    </table>
+    <p class="note">Formula reminder (from the midterm): Target = PC + 4 + (offset × 4). Jump field = target address ÷ 4.</p>
+  </div>
+  <div class="scroll"><div class="gen" data-id="B3" data-head="Item" data-cols='["Your answer"]'
+       data-rows='["① jal Proc","② bne $v0,$zero,Done","③ sub $t2,$t1,$t0","④ j Done","⑤ sll $v0,$a0,2","$ra final","$v0 final","$t2 final"]'></div></div>
+  <textarea data-k="B3-work" placeholder="Scratch work…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <table>
+      <tr><th>Instruction</th><th>Fields</th><th>Why</th></tr>
+      <tr><td>① jal Proc</td><td class="mono">3 | 125</td><td>J-format, op = 3; 500 ÷ 4 = 125</td></tr>
+      <tr><td>② bne $v0,$zero,Done</td><td class="mono">5 | 2 | 0 | 5</td><td>op = 5, rs = $v0 = 2, rt = $zero = 0; offset = (432 − (408+4)) ÷ 4 = 20 ÷ 4 = 5</td></tr>
+      <tr><td>③ sub $t2,$t1,$t0</td><td class="mono">0 | 9 | 8 | 10 | 0 | 34</td><td>R-format: rs = $t1 = 9, rt = $t0 = 8, rd = $t2 = 10, funct(sub) = 34</td></tr>
+      <tr><td>④ j Done</td><td class="mono">2 | 108</td><td>op = 2; 432 ÷ 4 = 108</td></tr>
+      <tr><td>⑤ sll $v0,$a0,2</td><td class="mono">0 | 0 | 4 | 2 | 2 | 0</td><td>R-format: rs unused = 0, rt = $a0 = 4, rd = $v0 = 2, shamt = 2, funct = 0</td></tr>
+    </table>
+    <p><b>Trace:</b> $a0 = 3 → <code>jal</code> sets <b>$ra = 00408</b> (PC + 4) → Proc: $v0 = 3 &lt;&lt; 2 = <b>12</b> → <code>jr</code> back to 00408 → <code>bne</code>: 12 ≠ 0, so the branch is <b>taken</b> to Done, and <code>sub</code> is skipped, so <b>$t2 = 0</b>.</p>
+    <p class="why">Common mistakes: using PC instead of PC + 4 for the branch offset; writing the byte address (432) instead of 432/4 in the J field; putting $t2 in rs instead of rd.</p>
+  </div>
+</article>
+
+<!-- ============================ SECTION C ============================ -->
+<div class="sec-head" id="secC"><h2>Section C: Components Working Together to Run a Program</h2>
+<div class="meta">LO 2.1 · 14 points · ~42 min · performance · MIPS programming · arithmetic · floating point · caches</div></div>
+
+<article class="q" id="C1">
+  <div class="qhead"><span class="qid">C1</span><span class="badge pts">3 pts (1 each)</span><span class="badge flag">★ Midterm Q7, Q12–14 · Ch2 p28 lb/lbu · B.5 p2 sltu · Ch3 p15</span></div>
+  <div class="prompt">
+    <p><b>(a)</b> <code>$s0 = 1111 1111 … 1111 1110</code> (0xFFFFFFFE), <code>$s1 = 0000 … 0011</code>. What is <code>$t0</code> after <code>sltu $t0, $s0, $s1</code>?</p>
+    <div class="mcq" data-k="C1a">
+      <label><input type="radio" name="C1a" value="A">A. 1, because −2 &lt; 3</label>
+      <label><input type="radio" name="C1a" value="B">B. 0, because 4,294,967,294 &gt; 3</label>
+      <label><input type="radio" name="C1a" value="C">C. −1</label>
+      <label><input type="radio" name="C1a" value="D">D. 3</label>
+    </div>
+    <p><b>(b)</b> The byte at address <code>0($s0)</code> is <code>0xF3</code>. What is <code>$t0</code> after <code>lb $t0, 0($s0)</code>?</p>
+    <div class="mcq" data-k="C1b">
+      <label><input type="radio" name="C1b" value="A">A. 0x000000F3</label>
+      <label><input type="radio" name="C1b" value="B">B. 0xF3000000</label>
+      <label><input type="radio" name="C1b" value="C">C. 0xFFFFFFF3</label>
+      <label><input type="radio" name="C1b" value="D">D. 0x0000FFF3</label>
+    </div>
+    <p><b>(c)</b> <code>$s0 = 17</code>, <code>$s1 = 5</code>. After <code>div $s0, $s1</code> and then <code>mfhi $t0</code>, what is <code>$t0</code>?</p>
+    <div class="mcq" data-k="C1c">
+      <label><input type="radio" name="C1c" value="A">A. 3</label>
+      <label><input type="radio" name="C1c" value="B">B. 2</label>
+      <label><input type="radio" name="C1c" value="C">C. 85</label>
+      <label><input type="radio" name="C1c" value="D">D. 0</label>
+    </div>
+  </div>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <p><b>(a) B.</b> <code>sltu</code> compares the values as <i>unsigned</i>, so 0xFFFFFFFE = 4,294,967,294, which is not less than 3, and $t0 = 0. Compare midterm Q7: signed <code>slt</code> treats all-ones as −1, giving 1.</p>
+    <p><b>(b) C.</b> <code>lb</code> sign-extends the byte. 0xF3 has MSB 1, so the upper 24 bits fill with 1s. <code>lbu</code> would give 0x000000F3.</p>
+    <p><b>(c) B.</b> <code>div</code> puts the quotient in <b>LO</b> (17/5 = 3) and the remainder in <b>HI</b> (17 mod 5 = 2). <code>mfhi</code> reads HI, so the answer is 2.</p>
+  </div>
+</article>
+
+<article class="q" id="C2">
+  <div class="qhead"><span class="qid">C2</span><span class="badge pts">2 pts</span><span class="badge flag">★ Ch1 p40–42 CPI example (highlighted) · p38 handwritten</span></div>
+  <div class="prompt">
+    <p><b>A 2 GHz processor has three instruction classes:</b></p>
+    <table style="max-width:520px">
+      <tr><th>Class</th><th>A (ALU)</th><th>B (Branch)</th><th>C (Load)</th></tr>
+      <tr><td>CPI</td><td>1</td><td>2</td><td>3</td></tr>
+      <tr><td>IC in sequence 1</td><td>3</td><td>2</td><td>2</td></tr>
+      <tr><td>IC in sequence 2</td><td>5</td><td>1</td><td>1</td></tr>
+    </table>
+    <p>(a) Find the total clock cycles of each sequence. (b) Find the average CPI of each. (c) Which sequence is faster, and by how much? (d) What is the CPU time of the faster sequence?</p>
+  </div>
+  <textarea data-k="C2" placeholder="Your work and answers…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <p>(a) Seq 1: 3×1 + 2×2 + 2×3 = <b>13 cycles</b>. Seq 2: 5×1 + 1×2 + 1×3 = <b>10 cycles</b>.</p>
+    <p>(b) Both have IC = 7. CPI₁ = 13/7 ≈ <b>1.86</b>; CPI₂ = 10/7 ≈ <b>1.43</b>.</p>
+    <p>(c) Sequence 2 is faster: 13/10 = <b>1.3× faster</b>. Performance<sub>2</sub>/Performance<sub>1</sub> = Time<sub>1</sub>/Time<sub>2</sub>.</p>
+    <p>(d) CPU time = cycles / clock rate = 10 / (2×10⁹) = <b>5 ns</b>.</p>
+    <p class="why">Equal instruction counts don't mean equal speed. The instruction mix changes the weighted CPI.</p>
+  </div>
+</article>
+
+<article class="q" id="C3">
+  <div class="qhead"><span class="qid">C3</span><span class="badge pts">1 pt</span><span class="badge flag">★ Ch2 p31 "MIPS 2 C" (you wrote "???") · HW 2.4 / 2.10</span></div>
+  <div class="prompt">
+    <p><b>Translate to C.</b> f, g, h, i, j are in $s0–$s4. The base addresses of arrays A and B are in $s6 and $s7.</p>
+<pre><code>sll  $t0, $s3, 2
+add  $t0, $s6, $t0
+lw   $t1, 0($t0)
+lw   $t2, 4($t0)
+add  $t1, $t1, $t2
+sll  $t3, $s4, 2
+add  $t3, $s7, $t3
+sw   $t1, 0($t3)
+addi $s0, $t1, -5</code></pre>
+  </div>
+  <textarea data-k="C3" placeholder="C code…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+<pre><code>B[j] = A[i] + A[i+1];
+f    = B[j] - 5;        // equivalently f = A[i] + A[i+1] - 5;</code></pre>
+    <p><b>How to read it:</b> <code>sll …,2</code> multiplies an index by 4 (bytes per word), and <code>add</code> to the base gives the address &amp;A[i]. An offset of 4 in <code>lw $t2, 4($t0)</code> means one word further, which is A[i+1]. Tag each register with what it <i>means</i> (as you did with "A" over $s6 on p31), and the C code follows.</p>
+  </div>
+</article>
+
+<article class="q" id="C4">
+  <div class="qhead"><span class="qid">C4</span><span class="badge pts">2 pts</span><span class="badge flag">★ Ch2 p51 while-loop · p55 Practice-2 (annotated)</span></div>
+  <div class="prompt">
+    <p><b>Compile into MIPS</b> (i in $s3, k in $s5, base address of A in $s6):</p>
+<pre><code>while (A[i] != k)
+    i += 2;</code></pre>
+  </div>
+  <textarea class="tall" data-k="C4" placeholder="MIPS code…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+<pre><code>Loop: sll  $t1, $s3, 2        # t1 = i*4
+      add  $t1, $t1, $s6      # t1 = &amp;A[i]
+      lw   $t0, 0($t1)        # t0 = A[i]
+      beq  $t0, $s5, Exit     # exit when A[i] == k  (condition inverted!)
+      addi $s3, $s3, 2        # i += 2
+      j    Loop
+Exit:</code></pre>
+    <p class="why">Key rule: the loop <b>continues</b> while A[i] ≠ k, so the exit branch tests the opposite condition (beq). Recompute the address inside the loop, because i changes.</p>
+  </div>
+</article>
+
+<article class="q" id="C5">
+  <div class="qhead"><span class="qid">C5</span><span class="badge pts">2 pts</span><span class="badge flag">★ Midterm Q20 (initial values only) · Ch3 p11–12 handwritten division table</span></div>
+  <div class="prompt">
+    <p><b>Divide 7 by 3 (0111 ÷ 0011) using the iterative hardware division algorithm</b> from the slides: the divisor starts in the left half of an 8-bit Divisor register, and the remainder register starts as the dividend. Complete <u>all</u> iterations. For step 2, write which case (2a or 2b) applies.</p>
+  </div>
+  <div class="scroll"><div class="gen" data-id="C5" data-head="Iteration · Step" data-cols='["Quotient","Divisor","Remainder"]'
+   data-rows='["0 · Initial values","1 · 1: Rem = Rem − Div","1 · 2a/2b: ?","1 · 3: Shift Div right","2 · 1: Rem = Rem − Div","2 · 2a/2b: ?","2 · 3: Shift Div right","3 · 1: Rem = Rem − Div","3 · 2a/2b: ?","3 · 3: Shift Div right","4 · 1: Rem = Rem − Div","4 · 2a/2b: ?","4 · 3: Shift Div right","5 · 1: Rem = Rem − Div","5 · 2a/2b: ?","5 · 3: Shift Div right"]'></div></div>
+  <textarea data-k="C5-work" placeholder="Notes (which step was 2a vs 2b, final quotient/remainder)…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <table class="mono">
+      <tr><th>It.</th><th>Step</th><th>Quotient</th><th>Divisor</th><th>Remainder</th></tr>
+      <tr><td>0</td><td>Initial values</td><td>0000</td><td>0011 0000</td><td>0000 0111</td></tr>
+      <tr><td rowspan="3">1</td><td>1: Rem = Rem − Div</td><td>0000</td><td>0011 0000</td><td>1101 0111</td></tr>
+      <tr><td>2b: Rem&lt;0 ⇒ +Div, sll Q, Q0=0</td><td>0000</td><td>0011 0000</td><td>0000 0111</td></tr>
+      <tr><td>3: Shift Div right</td><td>0000</td><td>0001 1000</td><td>0000 0111</td></tr>
+      <tr><td rowspan="3">2</td><td>1: Rem = Rem − Div</td><td>0000</td><td>0001 1000</td><td>1110 1111</td></tr>
+      <tr><td>2b</td><td>0000</td><td>0001 1000</td><td>0000 0111</td></tr>
+      <tr><td>3: Shift Div right</td><td>0000</td><td>0000 1100</td><td>0000 0111</td></tr>
+      <tr><td rowspan="3">3</td><td>1: Rem = Rem − Div</td><td>0000</td><td>0000 1100</td><td>1111 1011</td></tr>
+      <tr><td>2b</td><td>0000</td><td>0000 1100</td><td>0000 0111</td></tr>
+      <tr><td>3: Shift Div right</td><td>0000</td><td>0000 0110</td><td>0000 0111</td></tr>
+      <tr><td rowspan="3">4</td><td>1: Rem = Rem − Div</td><td>0000</td><td>0000 0110</td><td>0000 0001</td></tr>
+      <tr><td>2a: Rem≥0 ⇒ sll Q, Q0=1</td><td>0001</td><td>0000 0110</td><td>0000 0001</td></tr>
+      <tr><td>3: Shift Div right</td><td>0001</td><td>0000 0011</td><td>0000 0001</td></tr>
+      <tr><td rowspan="3">5</td><td>1: Rem = Rem − Div</td><td>0001</td><td>0000 0011</td><td>1111 1110</td></tr>
+      <tr><td>2b</td><td>0010</td><td>0000 0011</td><td>0000 0001</td></tr>
+      <tr><td>3: Shift Div right</td><td>0010</td><td>0000 0001</td><td>0000 0001</td></tr>
+    </table>
+    <p><b>Result: Quotient = 0010 (2), Remainder = 0001 (1)</b>, and 3×2 + 1 = 7 ✓. A negative remainder is written in 8-bit two's complement, e.g. 7 − 48 = −41 → 1101 0111. The quotient shifts left in <i>both</i> 2a and 2b. Only the new bit differs (1 vs 0). An n-bit divide takes n+1 = 5 iterations.</p>
+  </div>
+</article>
+
+<article class="q" id="C6">
+  <div class="qhead"><span class="qid">C6</span><span class="badge pts">2 pts</span><span class="badge flag">★ Midterm Q21 · Ch3 p23–25 (handwritten −3.75, −0.75, decode)</span></div>
+  <div class="prompt">
+    <p><b>(a)</b> Convert <b>(−10.375)₁₀</b> to IEEE 754 single precision. Give the sign, exponent (8 bits) and fraction (23 bits), and the result in hex.</p>
+    <p><b>(b)</b> What decimal number does this single-precision pattern represent? <code>0 01111101 01000000000000000000000</code></p>
+  </div>
+  <div class="scroll"><div class="gen" data-id="C6" data-head="Field" data-cols='["Your answer"]'
+       data-rows='["(a) Sign","(a) Exponent (8 bits)","(a) Fraction (23 bits)","(a) Hex","(b) Decimal value"]'></div></div>
+  <textarea data-k="C6-work" placeholder="Scratch work…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <p><b>(a)</b> 10.375 = 8 + 2 + 0.25 + 0.125 = <b>1010.011₂</b> = 1.010011₂ × 2³.<br>
+    Sign = <b>1</b>. Exponent = 3 + 127 = 130 = <b>1000 0010</b>. Fraction = <b>0100 1100 0000 0000 0000 000</b> (the hidden 1 is not stored).<br>
+    Full: <code>1 10000010 01001100000000000000000</code> = <b>0xC1260000</b>.</p>
+    <p><b>(b)</b> Sign 0 → positive. Exponent 01111101 = 125 → 125 − 127 = −2. Value = (1 + 0.01₂) × 2⁻² = 1.25 × 0.25 = <b>0.3125</b>.</p>
+    <p class="why">Remember: the exponent is stored as actual + 127. The significand is 1.fraction. Group the bits 1 | 8 | 23 before converting to hex.</p>
+  </div>
+</article>
+
+<article class="q" id="C7">
+  <div class="qhead"><span class="qid">C7</span><span class="badge pts">2 pts</span><span class="badge flag">★ Ch5 p59–62 Problem-1/2 (hand-filled) · p46–50 associativity</span></div>
+  <div class="prompt">
+    <p><b>(a)</b> An initially empty <b>2-way set-associative</b> cache has <b>4 one-word blocks</b> (2 sets) and uses <b>LRU</b> replacement. Complete the table for the block address sequence <b>1, 4, 3, 1, 5, 4, 1</b>. Set = block address mod 2.</p>
+    <p><b>(b)</b> How many misses would a <b>direct-mapped</b> cache with the same 4 blocks have for the same sequence?</p>
+  </div>
+  <div class="scroll"><div class="gen" data-id="C7" data-head="Block addr" data-cols='["Hit/Miss","Evicted","Set 0 (way 0)","Set 0 (way 1)","Set 1 (way 0)","Set 1 (way 1)"]'
+       data-rows='["1","4","3","1","5","4","1"]'></div></div>
+  <textarea data-k="C7-work" placeholder="(b) Direct-mapped misses, plus scratch work…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <table class="mono">
+      <tr><th>Addr</th><th>Set</th><th>H/M</th><th>Evicted</th><th>Set 0</th><th>Set 0</th><th>Set 1</th><th>Set 1</th></tr>
+      <tr><td>1</td><td>1</td><td>Miss</td><td>–</td><td></td><td></td><td>Mem[1]</td><td></td></tr>
+      <tr><td>4</td><td>0</td><td>Miss</td><td>–</td><td>Mem[4]</td><td></td><td>Mem[1]</td><td></td></tr>
+      <tr><td>3</td><td>1</td><td>Miss</td><td>–</td><td>Mem[4]</td><td></td><td>Mem[1]</td><td>Mem[3]</td></tr>
+      <tr><td>1</td><td>1</td><td>Hit</td><td>–</td><td>Mem[4]</td><td></td><td>Mem[1]</td><td>Mem[3]</td></tr>
+      <tr><td>5</td><td>1</td><td>Miss</td><td>Mem[3] (LRU)</td><td>Mem[4]</td><td></td><td>Mem[1]</td><td>Mem[5]</td></tr>
+      <tr><td>4</td><td>0</td><td>Hit</td><td>–</td><td>Mem[4]</td><td></td><td>Mem[1]</td><td>Mem[5]</td></tr>
+      <tr><td>1</td><td>1</td><td>Hit</td><td>–</td><td>Mem[4]</td><td></td><td>Mem[1]</td><td>Mem[5]</td></tr>
+    </table>
+    <p><b>(a) 4 misses, 3 hits.</b> The key step is accessing 5: block 1 was used more recently than 3, so <b>3</b> is the LRU block and gets evicted.</p>
+    <p><b>(b)</b> Direct mapped (index = addr mod 4): 1→1 M, 4→0 M, 3→3 M, 1→1 H, 5→1 M (evicts 1), 4→0 H, 1→1 M (evicts 5). <b>5 misses, 2 hits.</b> Blocks 1 and 5 collide in index 1, which is a <i>conflict miss</i>. Associativity removes it.</p>
+  </div>
+</article>
+
+<!-- ============================ SECTION D ============================ -->
+<div class="sec-head" id="secD"><h2>Section D: Analyze a Microprocessor (Datapath &amp; Control)</h2>
+<div class="meta">LO 2.2 · 9 points · ~27 min · control signals · critical paths · pipeline hazards</div></div>
+
+<article class="q" id="D1">
+  <div class="qhead"><span class="qid">D1</span><span class="badge pts">2 pts</span><span class="badge flag">★ Ch4 p34–38 Practice 1–4 + color-coded signal table · p26–27 ALU control</span></div>
+  <div class="prompt">
+    <p><b>For the single-cycle datapath with control (Fig. 4.17), give the control signal values (0, 1 or X) for each instruction, and the 4-bit ALU control input.</b> <code>addi</code> must work on the existing datapath with no changes.</p>
+  </div>
+  <div class="scroll"><div class="gen" data-id="D1" data-head="Instruction" data-cols='["RegDst","ALUSrc","MemtoReg","RegWrite","MemRead","MemWrite","Branch","ALUOp1","ALUOp0","ALU ctrl"]'
+       data-rows='["or $t0,$t1,$t2","sw $s0, 8($s1)","beq $s0,$s1,L","addi $t0,$t1,5"]'></div></div>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <table class="mono">
+      <tr><th>Instr</th><th>RegDst</th><th>ALUSrc</th><th>MemtoReg</th><th>RegWrite</th><th>MemRead</th><th>MemWrite</th><th>Branch</th><th>ALUOp</th><th>ALU ctrl</th></tr>
+      <tr><td>or</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>10</td><td>0001</td></tr>
+      <tr><td>sw</td><td>X</td><td>1</td><td>X</td><td>0</td><td>0</td><td>1</td><td>0</td><td>00</td><td>0010</td></tr>
+      <tr><td>beq</td><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td><td>0</td><td>1</td><td>01</td><td>0110</td></tr>
+      <tr><td>addi</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>00</td><td>0010</td></tr>
+    </table>
+    <p><b>Rules:</b> RegDst/MemtoReg are X whenever RegWrite = 0, because nothing is written. ALUOp: 00 = add (lw/sw/addi), 01 = subtract (beq), 10 = look at funct (R-type). <code>addi</code> behaves like <code>lw</code> up to the ALU (rt destination, immediate operand), but writes the ALU result (MemtoReg = 0) and never touches memory.</p>
+  </div>
+</article>
+
+<article class="q" id="D2">
+  <div class="qhead"><span class="qid">D2</span><span class="badge pts">2 pts</span><span class="badge flag">★ Ch4 p102–103 Exercise 4.4 (your handwritten 315 ps / 420 ps)</span></div>
+  <div class="prompt">
+    <p><b>The logic blocks of the single-cycle datapath have these latencies:</b></p>
+    <table class="mono">
+      <tr><th>I-Mem</th><th>Add</th><th>Mux</th><th>ALU</th><th>Regs</th><th>D-Mem</th><th>Sign-Ext</th><th>Shift-Left-2</th></tr>
+      <tr><td>250</td><td>80</td><td>25</td><td>150</td><td>100</td><td>300</td><td>20</td><td>10</td></tr>
+    </table>
+    <p>(a) What is the critical-path latency of <code>lw</code>? (b) Of an R-type instruction? (c) A processor supports <b>only</b> <code>beq</code>. What is its cycle time? Show both paths.</p>
+  </div>
+  <textarea data-k="D2" placeholder="Paths and sums…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <p>(a) <b>lw:</b> I-Mem → Regs → Mux(ALUSrc) → ALU → D-Mem → Mux(MemtoReg) = 250 + 100 + 25 + 150 + 300 + 25 = <b>850 ps</b>. Sign-extend (20) runs in parallel with the register read (100), so it isn't on the critical path.</p>
+    <p>(b) <b>R-type:</b> I-Mem → Regs → Mux → ALU → Mux = 250 + 100 + 25 + 150 + 25 = <b>550 ps</b>.</p>
+    <p>(c) <b>beq only</b>, two paths after I-Mem:<br>
+      Target: I-Mem → Sign-Ext → Shift-2 → Add → Mux(PCSrc) = 250 + 20 + 10 + 80 + 25 = 385 ps<br>
+      Condition: I-Mem → Regs → Mux(ALUSrc) → ALU(Zero) → Mux(PCSrc) = 250 + 100 + 25 + 150 + 25 = 550 ps<br>
+      Cycle time = the longer path = <b>550 ps</b>.</p>
+  </div>
+</article>
+
+<article class="q" id="D3">
+  <div class="qhead"><span class="qid">D3</span><span class="badge pts">3 pts</span><span class="badge flag">★ Ch4 p92–93 Ex Q1–Q4 (fully hand-solved) · p54–56 load-use</span></div>
+  <div class="prompt">
+    <p><b>The code runs on the 5-stage MIPS pipeline</b> (register file written in the first half of a cycle, read in the second half).</p>
+<pre><code>lw   $t1, 0($s0)
+add  $t2, $t1, $s1
+sub  $t3, $t2, $t1
+sw   $t3, 4($s0)</code></pre>
+    <p>(a) List every RAW dependence. (0.5)<br>
+       (b) With <b>full forwarding</b> (ALU-ALU and MEM-ALU) and hazard detection, fill in the multi-cycle diagram (IF/ID/EX/MEM/WB or STALL). State each forwarding path and the total number of cycles. (1.5)<br>
+       (c) With <b>no forwarding and no hazard detection</b>, rewrite the code with the minimum number of NOPs. How many cycles does it take? (1)</p>
+  </div>
+  <div class="scroll"><div class="gen" data-id="D3" data-head="(b) Instr" data-cols='["CC1","CC2","CC3","CC4","CC5","CC6","CC7","CC8","CC9","CC10"]'
+       data-rows='["lw $t1","add $t2","sub $t3","sw $t3"]'></div></div>
+  <textarea class="tall" data-k="D3" placeholder="(a) dependences… (b) forwarding paths & total cycles… (c) code with NOPs & cycles…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <p><b>(a)</b> lw→add ($t1, load-use); lw→sub ($t1); add→sub ($t2); sub→sw ($t3).</p>
+    <p><b>(b)</b></p>
+    <table class="mono">
+      <tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+      <tr><td>lw</td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>add</td><td></td><td>IF</td><td>ID</td><td>STALL</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td></tr>
+      <tr><td>sub</td><td></td><td></td><td>IF</td><td>STALL</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td></tr>
+      <tr><td>sw</td><td></td><td></td><td></td><td></td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td></tr>
+    </table>
+    <p>Forwarding: <b>MEM/WB → EX</b> (lw's loaded $t1 into add's EX, CC5, after the 1-cycle load-use stall). <b>EX/MEM → EX</b> (add's $t2 into sub's EX, CC6). <b>EX/MEM → EX</b> (sub's $t3 into sw, CC7). sub gets $t1 from the register file, because lw writes in the first half of CC5 and sub reads in ID in the second half of CC5. <b>Total: 9 cycles</b> (4 instructions + 4 fill cycles + 1 stall).</p>
+    <p><b>(c)</b> Without forwarding, an adjacent dependent instruction needs 2 NOPs, because its ID must line up with the producer's WB.</p>
+<pre><code>lw   $t1, 0($s0)
+nop
+nop
+add  $t2, $t1, $s1
+nop
+nop
+sub  $t3, $t2, $t1
+nop
+nop
+sw   $t3, 4($s0)</code></pre>
+    <p>10 instructions → 10 + 4 = <b>14 cycles</b>.</p>
+  </div>
+</article>
+
+<article class="q" id="D4">
+  <div class="qhead"><span class="qid">D4</span><span class="badge pts">2 pts</span><span class="badge flag">★ Ch4 p104 Exercise 4.8 (you noted "slowest" / "sum of all stages") · p45–47</span></div>
+  <div class="prompt">
+    <p><b>Stage latencies:</b> IF 200 ps, ID 150 ps, EX 180 ps, MEM 250 ps, WB 120 ps.</p>
+    <p>(a) What is the clock cycle time of the pipelined and of the non-pipelined (single-cycle) processor?<br>
+       (b) What is the latency of one <code>lw</code> on each?<br>
+       (c) Ignoring hazards, what is the speedup of the pipeline for 1,000,000 instructions? Why isn't it 5?</p>
+  </div>
+  <textarea data-k="D4" placeholder="Your answers…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <p>(a) Pipelined: the slowest stage sets the clock, <b>250 ps</b>. Single-cycle: the sum of all stages, 200 + 150 + 180 + 250 + 120 = <b>900 ps</b>.</p>
+    <p>(b) Pipelined lw latency = 5 × 250 = <b>1250 ps</b>, which is <i>longer</i>. Single-cycle = <b>900 ps</b>.</p>
+    <p>(c) Time<sub>single</sub> = 10⁶ × 900 ps. Time<sub>pipe</sub> ≈ (10⁶ + 4) × 250 ps. Speedup ≈ 900/250 ≈ <b>3.6</b>. It isn't 5 because the stages are <b>unbalanced</b>: every stage gets 250 ps even when it needs less. Pipelining improves <b>throughput</b>, not latency.</p>
+  </div>
+</article>
+
+<!-- ============================ SECTION E ============================ -->
+<div class="sec-head" id="secE"><h2>Section E: Design a Microprocessor (Datapath &amp; Control)</h2>
+<div class="meta">LO 2.3 · 9 points · ~27 min · new instructions · trimming control · 4-stage pipeline · ALU design</div></div>
+
+<article class="q" id="E1">
+  <div class="qhead"><span class="qid">E1</span><span class="badge pts">3 pts</span><span class="badge flag">★ Ch4 p100 Exercise 4.2 "add a new instruction" (starred) · p96 LUI</span></div>
+  <div class="prompt">
+    <p><b>We want to add a new I-format instruction to the single-cycle datapath:</b></p>
+<pre><code>addm $rt, offset($rs)      # Reg[rt] = Reg[rt] + Mem[ Reg[rs] + SignExt(offset) ]</code></pre>
+    <p>(a) Which existing blocks can be used? (b) Which new functional blocks are needed? (c) Which new control signal(s) are needed? (d) Give the control values (RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp, plus your new signal). (e) How does this affect the clock cycle?</p>
+  </div>
+  <textarea class="tall" data-k="E1" placeholder="(a) … (b) … (c) … (d) … (e) …"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <p><b>(a)</b> Instruction memory, PC + 4 adder, register file (read port 1 = rs, read port 2 = rt, write port), sign-extend, ALUSrc mux, ALU (computes the address rs + offset), data memory (read), RegDst mux (select rt).</p>
+    <p><b>(b)</b> The ALU is busy computing the address, so the second addition needs a <b>new 32-bit adder</b> after data memory: Read data (Mem) + Read data 2 (Reg[rt]). The write-data path also needs a way to select this sum, either a <b>new 2:1 mux</b> after the MemtoReg mux or a 3-input MemtoReg mux.</p>
+    <p><b>(c)</b> One new control signal, e.g. <b>AddM</b>, which selects the adder output as register write data. Alternatively, MemtoReg becomes 2 bits.</p>
+    <p><b>(d)</b> RegDst = 0 (rt), ALUSrc = 1, MemtoReg = 1 (or X if AddM overrides), RegWrite = 1, MemRead = 1, MemWrite = 0, Branch = 0, ALUOp = 00 (add), <b>AddM = 1</b>. All other instructions get AddM = 0.</p>
+    <p><b>(e)</b> The new critical path is I-Mem → Regs → Mux → ALU → D-Mem → <b>Adder</b> → Mux(es), which is longer than lw's. In a single-cycle design the clock period must grow for <i>every</i> instruction.</p>
+    <p class="why">Exam pattern (4.2.1–4.2.3): existing blocks → new blocks → new signals. If you can do it with existing hardware, the answer to "new blocks/signals" is "None. Only the control logic changes."</p>
+  </div>
+</article>
+
+<article class="q" id="E2">
+  <div class="qhead"><span class="qid">E2</span><span class="badge pts">2 pts</span><span class="badge flag">★ Ch4 p97 Q8 (beq &amp; subi, you X'd signals)</span></div>
+  <div class="prompt">
+    <p><b>We want a processor that supports <u>only</u> <code>sw</code> and <code>beq</code>. Mark with X the control signals that are NOT needed anymore</b>, meaning they are constant or don't-care for both instructions and can be hardwired. Briefly justify.</p>
+  </div>
+  <div class="scroll"><div class="gen" data-id="E2" data-head="" data-cols='["RegDst","ALUSrc","MemtoReg","RegWrite","MemRead","MemWrite","Branch","ALUOp1","ALUOp0"]'
+       data-rows='["Not needed? (X)"]'></div></div>
+  <textarea data-k="E2" placeholder="Justification…"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <table class="mono">
+      <tr><th></th><th>RegDst</th><th>ALUSrc</th><th>MemtoReg</th><th>RegWrite</th><th>MemRead</th><th>MemWrite</th><th>Branch</th><th>ALUOp1</th><th>ALUOp0</th></tr>
+      <tr><td>sw</td><td>X</td><td>1</td><td>X</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>beq</td><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td><b>Not needed</b></td><td><b>X</b></td><td></td><td><b>X</b></td><td><b>X</b></td><td><b>X</b></td><td></td><td></td><td><b>X</b></td><td></td></tr>
+    </table>
+    <p>Not needed: <b>RegDst, MemtoReg</b> (nothing is ever written to a register), <b>RegWrite</b> (always 0), <b>MemRead</b> (always 0), <b>ALUOp1</b> (always 0). Still needed: ALUSrc (1 vs 0), MemWrite (1 vs 0), Branch (0 vs 1), ALUOp0 (add vs subtract).</p>
+    <p class="why">Method: write each instruction's row, then any column that is constant or X in every row can be removed (hardwired).</p>
+  </div>
+</article>
+
+<article class="q" id="E3">
+  <div class="qhead"><span class="qid">E3</span><span class="badge pts">3 pts</span><span class="badge flag">★ Ch4 p94–95 Q5/Q6 4-stage pipeline · your note "ممكن يجي رقم 5 مو 4" (may come as 5, not 4)</span></div>
+  <div class="prompt">
+    <p><b>A pipelined processor has only 4 stages: IF | ID | EX | WB</b> (no MEM stage). The register file is written in the first half of a cycle and read in the second half. There is no forwarding.</p>
+    <p>(a) Which instruction type can this ISA not include? Why? (0.5)<br>
+       (b) Name the pipeline registers, and list three components of the 5-stage datapath that must be removed. (0.5)<br>
+       (c) Insert the minimum number of NOPs for the <b>4-stage</b> pipeline and give the total cycles. Then repeat for the normal <b>5-stage</b> pipeline with no forwarding. (1.5)</p>
+<pre><code>add $s0, $s1, $s2
+sub $s3, $s0, $s4
+and $s5, $s3, $s0
+or  $s6, $s1, $s2
+xor $s7, $s6, $s5</code></pre>
+    <p>(d) Which control signals still travel into the last pipeline register? (0.5)</p>
+  </div>
+  <textarea class="tall" data-k="E3" placeholder="(a) … (b) … (c) 4-stage code + cycles; 5-stage code + cycles … (d) …"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <p><b>(a)</b> <b>Data transfer</b> (lw/sw). With no MEM stage there is no data memory access.</p>
+    <p><b>(b)</b> IF/ID, ID/EX, <b>EX/WB</b> (EX/MEM and MEM/WB merge into one). Remove: <b>data memory</b>, the <b>MEM/WB register</b>, and the <b>MemtoReg mux</b>. Also gone: the load-use part of the hazard detection unit and the MemRead/MemWrite signals.</p>
+    <p><b>(c) NOP rule</b> (no forwarding, write-then-read in the same cycle):</p>
+    <table><tr><th>Distance to dependent instr.</th><th>5-stage</th><th>4-stage</th></tr>
+      <tr><td>Adjacent (1)</td><td>2 NOPs</td><td>1 NOP</td></tr>
+      <tr><td>One in between (2)</td><td>1 NOP</td><td>0</td></tr>
+      <tr><td>3 or more</td><td>0</td><td>0</td></tr></table>
+    <p>Dependences: add→sub ($s0, adjacent), sub→and ($s3, adjacent), add→and ($s0, distance 2), or→xor ($s6, adjacent), and→xor ($s5, distance 2).</p>
+<pre><code>4-stage:                    5-stage:
+add $s0,$s1,$s2             add $s0,$s1,$s2
+nop                         nop
+sub $s3,$s0,$s4             nop
+nop                         sub $s3,$s0,$s4
+and $s5,$s3,$s0             nop
+or  $s6,$s1,$s2             nop
+nop                         and $s5,$s3,$s0
+xor $s7,$s6,$s5             or  $s6,$s1,$s2
+                            nop
+                            nop
+                            xor $s7,$s6,$s5</code></pre>
+    <p>4-stage: 8 instructions → 8 + 3 = <b>11 cycles</b>. 5-stage: 11 instructions → 11 + 4 = <b>15 cycles</b>. (Cycles = N + stages − 1.)</p>
+    <p><b>(d)</b> Only the WB signal <b>RegWrite</b>. MemtoReg is unnecessary because the write data always comes from the ALU.</p>
+  </div>
+</article>
+
+<article class="q" id="E4">
+  <div class="qhead"><span class="qid">E4</span><span class="badge pts">1 pt</span><span class="badge flag">★ B.5 ALU p6–14 (Ainvert/Binvert/Operation tables)</span></div>
+  <div class="prompt">
+    <p><b>For the 1-bit MIPS ALU (Ainvert, Binvert, 2-bit Operation: 00 AND, 01 OR, 10 adder, 11 Less), fill in the controls. Then answer: what function does Ainvert = 1, Binvert = 1, Operation = 01 compute?</b></p>
+  </div>
+  <div class="scroll"><div class="gen" data-id="E4" data-head="Function" data-cols='["Ainvert","Binvert","Operation","CarryIn (bit 0)"]'
+       data-rows='["sub","slt","nor","Ainvert=1, Binvert=1, Op=01 → ?"]'></div></div>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden>
+    <table class="mono">
+      <tr><th>Function</th><th>Ainvert</th><th>Binvert</th><th>Operation</th><th>CarryIn₀</th></tr>
+      <tr><td>sub</td><td>0</td><td>1</td><td>10</td><td>1</td></tr>
+      <tr><td>slt</td><td>0</td><td>1</td><td>11</td><td>1</td></tr>
+      <tr><td>nor</td><td>1</td><td>1</td><td>00</td><td>X</td></tr>
+    </table>
+    <p>a − b = a + b̄ + 1, so Binvert = 1 and CarryIn = 1 (that's why CarryIn₀ can share the Binvert line). slt performs a − b and routes the sign bit (Set from ALU31) to the Less input of ALU0. NOR = ā · b̄ (De Morgan), so invert both and AND.<br>
+    <b>Ainvert = 1, Binvert = 1, Op = 01 → ā + b̄ = NAND.</b></p>
+  </div>
+</article>
+
+<!-- ============================ EXTRA PRACTICE ============================ -->
+<div class="sec-head" id="secX"><h2>Extra Practice Problems (not scored)</h2>
+<div class="meta">Extra drills on your flagged topics. Use them after the timed exam, or to work on weak spots.</div></div>
+
+<article class="q" id="X1">
+  <div class="qhead"><span class="qid">X1</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p35–36 (your handwritten F<sub>B</sub> = 4 GHz)</span></div>
+  <div class="prompt"><p>A program runs in 8 s on computer A, which has a 2.5 GHz clock. A designer wants computer B to run it in 5 s, but B will need 1.25× as many clock cycles as A. What clock rate must B have?</p></div>
+  <textarea data-k="X1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>Cycles<sub>A</sub> = 8 × 2.5×10⁹ = 20×10⁹. Cycles<sub>B</sub> = 1.25 × 20×10⁹ = 25×10⁹. Rate<sub>B</sub> = 25×10⁹ / 5 s = <b>5 GHz</b>.</p></div>
+</article>
+
+<article class="q" id="X2">
+  <div class="qhead"><span class="qid">X2</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p45–46 Exercise 1.5</span></div>
+  <div class="prompt"><p>P1: 2 GHz, CPI 1.25. P2: 3 GHz, CPI 2.0. P3: 2.5 GHz, CPI 1.0. (a) Which has the highest IPS? (b) If each runs a program for 5 s, find the cycles and instructions for each.</p></div>
+  <textarea data-k="X2"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>(a) IPS = rate/CPI: P1 = 1.6 GIPS, P2 = 1.5 GIPS, <b>P3 = 2.5 GIPS</b> (highest). P2 has the fastest clock, but its CPI is 2.</p>
+  <p>(b) Cycles = rate × 5: P1 10×10⁹, P2 15×10⁹, P3 12.5×10⁹. Instructions = cycles/CPI: P1 8×10⁹, P2 7.5×10⁹, P3 12.5×10⁹.</p></div>
+</article>
+
+<article class="q" id="X3">
+  <div class="qhead"><span class="qid">X3</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p43–44 Pool question</span></div>
+  <div class="prompt"><p>A program takes 20 s. A new compiler produces 0.8× as many instructions, but CPI rises by 1.2×. What is the new run time?</p></div>
+  <textarea data-k="X3"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>T<sub>new</sub> = 20 × 0.8 × 1.2 = <b>19.2 s</b>. The clock rate is unchanged, so it cancels out.</p></div>
+</article>
+
+<article class="q" id="X4">
+  <div class="qhead"><span class="qid">X4</span><span class="badge">Encoding</span><span class="badge flag">★ Ch2 p39 R-format example (handwritten fields)</span></div>
+  <div class="prompt"><p>Encode in hex: (a) <code>sub $t0, $s1, $s2</code>. (b) <code>lw $t0, 32($s3)</code>.</p></div>
+  <textarea data-k="X4"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>(a) 0 | 17 | 18 | 8 | 0 | 34 → 000000 10001 10010 01000 00000 100010 = <b>0x02324022</b>.</p>
+  <p>(b) 35 | 19 | 8 | 32 → 100011 10011 01000 0000000000100000 = <b>0x8E680020</b>.</p></div>
+</article>
+
+<article class="q" id="X5">
+  <div class="qhead"><span class="qid">X5</span><span class="badge">MIPS</span><span class="badge flag">★ Ch2 p64 32-bit constants</span></div>
+  <div class="prompt"><p>Load the 32-bit constant <code>0x0012ABCD</code> into $s0. Why can't you use <code>addi</code> for the lower half?</p></div>
+  <textarea data-k="X5"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><pre><code>lui $s0, 0x0012        # $s0 = 0x00120000 (18 in the upper half)
+ori $s0, $s0, 0xABCD   # $s0 = 0x0012ABCD</code></pre>
+  <p><code>addi</code> sign-extends its immediate. 0xABCD has MSB 1, so it would become 0xFFFFABCD and corrupt the upper half. <code>ori</code> zero-extends.</p></div>
+</article>
+
+<article class="q" id="X6">
+  <div class="qhead"><span class="qid">X6</span><span class="badge">C → MIPS</span><span class="badge flag">★ Ch2 p54–55 for-loops</span></div>
+  <div class="prompt"><p>Compile <code>for (i = 0; i &lt; 8; i++) B[i] = A[i] + i;</code> with i in $s1, A in $s3, B in $s4.</p></div>
+  <textarea class="tall" data-k="X6"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><pre><code>      add  $s1, $zero, $zero   # i = 0
+Loop: slti $t0, $s1, 8         # t0 = (i &lt; 8)
+      beq  $t0, $zero, Exit
+      sll  $t1, $s1, 2         # i*4
+      add  $t2, $t1, $s3       # &amp;A[i]
+      lw   $t3, 0($t2)
+      add  $t3, $t3, $s1       # A[i] + i
+      add  $t2, $t1, $s4       # &amp;B[i]
+      sw   $t3, 0($t2)
+      addi $s1, $s1, 1
+      j    Loop
+Exit:</code></pre></div>
+</article>
+
+<article class="q" id="X7">
+  <div class="qhead"><span class="qid">X7</span><span class="badge">C → MIPS</span><span class="badge flag">★ Ch2 p48 (your beq and bne versions)</span></div>
+  <div class="prompt"><p>Compile <code>if (i != j) f = g - h; else f = g + h;</code> with f, g, h, i, j in $s0–$s4.</p></div>
+  <textarea data-k="X7"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><pre><code>      beq $s3, $s4, Else   # branch to else-part when condition is FALSE
+      sub $s0, $s1, $s2
+      j   Exit
+Else: add $s0, $s1, $s2
+Exit:</code></pre></div>
+</article>
+
+<article class="q" id="X8">
+  <div class="qhead"><span class="qid">X8</span><span class="badge">Procedures</span><span class="badge flag">★ Ch2 p61–63 Procedure Examples · Midterm Q9–11</span></div>
+  <div class="prompt"><p>Write MIPS for <code>int g(int a, int b, int c){ int x, y; x = a - b; y = c &lt;&lt; 3; return x + y; }</code>. a, b, c are in $a0–$a2, and x, y are in $s0, $s1, which must be saved. If $sp = 8000 before the call, what is $sp after the prologue, and where are $s0 and $s1 stored?</p></div>
+  <textarea class="tall" data-k="X8"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><pre><code>g:  addi $sp, $sp, -8
+    sw   $s0, 4($sp)
+    sw   $s1, 0($sp)
+    sub  $s0, $a0, $a1
+    sll  $s1, $a2, 3
+    add  $v0, $s0, $s1
+    lw   $s1, 0($sp)
+    lw   $s0, 4($sp)
+    addi $sp, $sp, 8
+    jr   $ra</code></pre>
+  <p>$sp = <b>7992</b>. $s0 at <b>7996</b>, $s1 at <b>7992</b>. $s registers are callee-saved, so they must be restored before <code>jr $ra</code>.</p></div>
+</article>
+
+<article class="q" id="X9">
+  <div class="qhead"><span class="qid">X9</span><span class="badge">Multiplication</span><span class="badge flag">★ Ch3 p5 multiply table (Arabic notes) · p8 HI/LO</span></div>
+  <div class="prompt"><p>Multiply 3 × 5 (0011 × 0101) with the first multiplication algorithm: 4-bit multiplier, 8-bit multiplicand and product. Show each iteration.</p></div>
+  <textarea class="tall" data-k="X9"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><table class="mono">
+    <tr><th>It</th><th>Step</th><th>Multiplier</th><th>Multiplicand</th><th>Product</th></tr>
+    <tr><td>0</td><td>Initial</td><td>0101</td><td>0000 0011</td><td>0000 0000</td></tr>
+    <tr><td>1</td><td>1a: 1 ⇒ Prod += Mcand; sll Mcand; srl Mplier</td><td>0010</td><td>0000 0110</td><td>0000 0011</td></tr>
+    <tr><td>2</td><td>1: 0 ⇒ no op; sll; srl</td><td>0001</td><td>0000 1100</td><td>0000 0011</td></tr>
+    <tr><td>3</td><td>1a: 1 ⇒ Prod += Mcand; sll; srl</td><td>0000</td><td>0001 1000</td><td>0000 1111</td></tr>
+    <tr><td>4</td><td>1: 0 ⇒ no op; sll; srl</td><td>0000</td><td>0011 0000</td><td>0000 1111</td></tr>
+  </table><p>Product = 0000 1111 = <b>15</b> ✓. Each iteration tests multiplier bit 0, conditionally adds, shifts the multiplicand left and shifts the multiplier right.</p></div>
+</article>
+
+<article class="q" id="X10">
+  <div class="qhead"><span class="qid">X10</span><span class="badge">Floating point</span><span class="badge flag">★ Ch3 p26–27 FP addition (handwritten)</span></div>
+  <div class="prompt"><p>(a) Add 1.100₂ × 2⁻¹ + (−1.100₂ × 2⁻²) using the 4 steps (4 bits of precision). (b) Decode <code>0x41480000</code>.</p></div>
+  <textarea data-k="X10"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>(a) 1. Align: −1.100 × 2⁻² = −0.110 × 2⁻¹. 2. Add: 1.100 − 0.110 = 0.110 × 2⁻¹. 3. Normalize: 1.100 × 2⁻² (no over/underflow). 4. No rounding needed. = 0.375 (that is, 0.75 − 0.375) ✓.</p>
+  <p>(b) 0100 0001 0100 1000 … → S = 0, E = 1000 0010 = 130 → 2³, F = 1001… → 1.1001₂ × 8 = 1100.1₂ = <b>12.5</b>.</p></div>
+</article>
+
+<article class="q" id="X11">
+  <div class="qhead"><span class="qid">X11</span><span class="badge">Cache · direct mapped</span><span class="badge flag">★ Ch5 p21–26 Cache Example-1 (tag/index marked)</span></div>
+  <div class="prompt"><p>Direct-mapped cache, 8 blocks, 1 word/block, initially empty. Word addresses: <b>20, 5, 13, 20, 4, 5, 29, 13</b>. Give binary address, index, tag, hit/miss and the final contents of indexes 100 and 101.</p></div>
+  <textarea class="tall" data-k="X11"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><table class="mono">
+    <tr><th>Addr</th><th>Binary</th><th>Tag</th><th>Index</th><th>H/M</th></tr>
+    <tr><td>20</td><td>10 100</td><td>10</td><td>100</td><td>Miss</td></tr>
+    <tr><td>5</td><td>00 101</td><td>00</td><td>101</td><td>Miss</td></tr>
+    <tr><td>13</td><td>01 101</td><td>01</td><td>101</td><td>Miss (replaces 5)</td></tr>
+    <tr><td>20</td><td>10 100</td><td>10</td><td>100</td><td>Hit</td></tr>
+    <tr><td>4</td><td>00 100</td><td>00</td><td>100</td><td>Miss (replaces 20)</td></tr>
+    <tr><td>5</td><td>00 101</td><td>00</td><td>101</td><td>Miss (replaces 13)</td></tr>
+    <tr><td>29</td><td>11 101</td><td>11</td><td>101</td><td>Miss (replaces 5)</td></tr>
+    <tr><td>13</td><td>01 101</td><td>01</td><td>101</td><td>Miss (replaces 29)</td></tr>
+  </table><p><b>1 hit, 7 misses.</b> Final: index 100 → V=1, tag 00, Mem[4]. Index 101 → V=1, tag 01, Mem[13]. Index 101 shows the "ping-pong" conflict effect.</p></div>
+</article>
+
+<article class="q" id="X12">
+  <div class="qhead"><span class="qid">X12</span><span class="badge">Cache · multiword blocks</span><span class="badge flag">★ Ch5 p63–64 Problem-3 (you split 26 into tag/set/offset)</span></div>
+  <div class="prompt"><p>A direct-mapped cache has 8 blocks with 4 words per block (word addresses). For word address <b>(45)₁₀</b>, give the tag, set index and word offset. Which words are brought into the cache on a miss?</p></div>
+  <textarea data-k="X12"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>45 = 1 011 01₂ → word offset (2 bits) = <b>01</b>, index (3 bits) = <b>011</b> (set 3), tag = <b>1</b>. Block address = 45 ÷ 4 = 11 → 11 mod 8 = 3 ✓. The whole block <b>Mem[44], Mem[45], Mem[46], Mem[47]</b> is loaded.</p></div>
+</article>
+
+<article class="q" id="X13">
+  <div class="qhead"><span class="qid">X13</span><span class="badge">Cache · address bits</span><span class="badge flag">★ Ch5 p33–34 Address subdivision (formula highlighted)</span></div>
+  <div class="prompt"><p>32-bit byte addresses, direct-mapped cache with <b>64 KiB of data</b> and <b>4-word blocks</b>. Find n (index bits), m (word-offset bits), the tag size and the total number of bits in the cache.</p></div>
+  <textarea data-k="X13"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>Block = 16 B → 64 KiB / 16 B = 4096 = 2¹² blocks → <b>n = 12</b>. 4 words = 2² → <b>m = 2</b>, plus a 2-bit byte offset. Tag = 32 − (12 + 2 + 2) = <b>16</b>.<br>
+  Total = 2ⁿ × (block data + tag + valid) = 4096 × (128 + 16 + 1) = 4096 × 145 = <b>593,920 bits = 580 Kibit</b>.</p></div>
+</article>
+
+<article class="q" id="X14">
+  <div class="qhead"><span class="qid">X14</span><span class="badge">Cache · associativity</span><span class="badge flag">★ Ch5 p65–66 your handwritten Q1–Q3 table</span></div>
+  <div class="prompt"><p>A cache has <b>16 entries</b>, each block holds <b>2 words</b>, 32-bit byte addresses. For direct-mapped, 2-way, 4-way and fully associative caches, find the number of sets, index bits, offset bits (block + byte), tag bits, tag comparators and total tag bits stored.</p></div>
+  <textarea class="tall" data-k="X14"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><table class="mono">
+    <tr><th>Org</th><th>Sets</th><th>Index</th><th>Offset</th><th>Tag</th><th>Comparators</th><th>Total tag bits</th></tr>
+    <tr><td>Direct</td><td>16</td><td>4</td><td>3</td><td>25</td><td>1</td><td>16×25 = 400</td></tr>
+    <tr><td>2-way</td><td>8</td><td>3</td><td>3</td><td>26</td><td>2</td><td>416</td></tr>
+    <tr><td>4-way</td><td>4</td><td>2</td><td>3</td><td>27</td><td>4</td><td>432</td></tr>
+    <tr><td>Fully (16-way)</td><td>1</td><td>0</td><td>3</td><td>29</td><td>16</td><td>464</td></tr>
+  </table><p>Each doubling of associativity removes 1 index bit and adds 1 tag bit, and doubles the comparators. That means more hardware but a lower miss rate. This matches your Q3 note.</p></div>
+</article>
+
+<article class="q" id="X15">
+  <div class="qhead"><span class="qid">X15</span><span class="badge">AMAT</span><span class="badge flag">★ Ch5 p39–40 AMAT (circled values)</span></div>
+  <div class="prompt"><p>Clock = 0.5 ns, hit time = 2 cycles, miss rate = 4%, miss penalty = 50 cycles. Find the AMAT in cycles and in ns.</p></div>
+  <textarea data-k="X15"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>AMAT = Hit time + Miss rate × Miss penalty = 2 + 0.04 × 50 = <b>4 cycles = 2 ns</b>.</p></div>
+</article>
+
+<article class="q" id="X16">
+  <div class="qhead"><span class="qid">X16</span><span class="badge">Pipeline · scheduling</span><span class="badge flag">★ Ch4 p56 Code scheduling (stalls circled)</span></div>
+  <div class="prompt"><p>With full forwarding, how many cycles does this take? Reorder it to remove all stalls and give the new cycle count.</p>
+<pre><code>lw  $t2, 4($t0)
+lw  $t3, 8($t0)
+add $t4, $t2, $t3
+sw  $t4, 0($t1)
+lw  $t5, 12($t0)
+add $t6, $t5, $t2
+sw  $t6, 4($t1)</code></pre></div>
+  <textarea class="tall" data-k="X16"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>Two load-use stalls (lw $t3 → add, lw $t5 → add): 7 + 4 + 2 = <b>13 cycles</b>.</p>
+<pre><code>lw  $t2, 4($t0)
+lw  $t3, 8($t0)
+lw  $t5, 12($t0)     # moved up
+add $t4, $t2, $t3
+sw  $t4, 0($t1)
+add $t6, $t5, $t2
+sw  $t6, 4($t1)</code></pre><p>No load is followed directly by its user, so there are 0 stalls: 7 + 4 = <b>11 cycles</b>.</p></div>
+</article>
+
+<article class="q" id="X17">
+  <div class="qhead"><span class="qid">X17</span><span class="badge">Pipeline · NOPs</span><span class="badge flag">★ Ch4 p107–108 Exercise 4.9 / 4.13</span></div>
+  <div class="prompt"><p>5-stage pipeline. (a) No forwarding: insert NOPs and count the cycles. (b) With full forwarding and hazard detection: count the cycles.</p>
+<pre><code>sub $4, $1, $2
+lw  $5, 0($4)
+add $6, $5, $1
+sw  $6, 8($4)</code></pre></div>
+  <textarea class="tall" data-k="X17"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>(a) sub→lw ($4), lw→add ($5) and add→sw ($6) are all adjacent → 2 NOPs each: sub, nop, nop, lw, nop, nop, add, nop, nop, sw → 10 instructions → <b>14 cycles</b>.</p>
+  <p>(b) Only lw→add is a load-use hazard (1 stall). Everything else forwards: 4 + 4 + 1 = <b>9 cycles</b>.</p></div>
+</article>
+
+<article class="q" id="X18">
+  <div class="qhead"><span class="qid">X18</span><span class="badge">Control hazards</span><span class="badge flag">★ Ch4 p57–61 branch prediction (highlighted)</span></div>
+  <div class="prompt"><p>Base CPI = 1. 20% of instructions are branches and 60% of branches are taken. The branch is resolved in ID and the processor predicts not-taken, so a taken branch costs 1 bubble. What is the effective CPI? What would it be if you always stalled 1 cycle on every branch?</p></div>
+  <textarea data-k="X18"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>Predict not-taken: CPI = 1 + 0.2 × 0.6 × 1 = <b>1.12</b>. Always stall: CPI = 1 + 0.2 × 1 = <b>1.20</b>. Prediction only pays the penalty when it's wrong.</p></div>
+</article>
+
+<article class="q" id="X19">
+  <div class="qhead"><span class="qid">X19</span><span class="badge">Overflow</span><span class="badge flag">★ B.5 p11 overflow table (your +/− marks)</span></div>
+  <div class="prompt"><p>Using 4-bit two's complement, does overflow occur? (a) 0110 + 0011. (b) 1010 − 0011. (c) 0101 − 1100. State the rule you used.</p></div>
+  <textarea data-k="X19"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>(a) 6 + 3 = 9 → 1001 (looks like −7): pos + pos = neg → <b>overflow</b>.<br>
+  (b) −6 − 3 = −9 → 0111 (+7): neg − pos = pos → <b>overflow</b>.<br>
+  (c) 5 − (−4) = 9 → 1001: pos − neg = neg → <b>overflow</b>.<br>
+  Rule: overflow happens only when the operands of an addition have the same sign (for subtraction, opposite signs) and the result's sign differs.</p></div>
+</article>
+
+<article class="q" id="X20">
+  <div class="qhead"><span class="qid">X20</span><span class="badge">Datapath</span><span class="badge flag">★ Ch4 p99 "write a complete instruction decoded as…" · p39–40 jumps</span></div>
+  <div class="prompt"><p>(a) The control unit outputs RegDst = 0, ALUSrc = 1, MemtoReg = 0, RegWrite = 1, MemRead = 0, MemWrite = 0, Branch = 0, ALUOp = 00. Write one MIPS instruction that would be decoded this way. (b) For <code>j</code>, what are Jump, RegWrite and MemWrite, and how is the new PC formed?</p></div>
+  <textarea data-k="X20"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button></div>
+  <div class="sol" hidden><p>(a) An immediate add that writes rt from the ALU, for example <code>addi $t0, $t1, 100</code>. (Your slide version had ALUOp = SUB → <code>subi</code>.)</p>
+  <p>(b) Jump = 1, RegWrite = 0, MemWrite = 0 (the others are X; Branch = 0). New PC = {PC+4[31:28], address[25:0], 00}, the top 4 bits of PC+4 concatenated with the 26-bit field shifted left 2.</p></div>
+</article>
+
+</main>
+
+<div class="modal" id="modal"><div class="box">
+  <h3 style="margin:.2rem 0 .5rem">Your answers</h3>
+  <p class="note" id="modalNote">Copied to the clipboard. Paste it into the chat to get graded (it also works in batches).</p>
+  <textarea id="exportText" readonly></textarea>
+  <div class="actions"><button id="copyAgain" class="primary">Copy</button><button id="closeModal">Close</button></div>
+</div></div>
+
+<script>
+(function(){
+  const P = 'cse320-mock-v1:';
+  const store = {
+    get:k=>{try{return localStorage.getItem(P+k)}catch(e){return null}},
+    set:(k,v)=>{try{ v===''||v==null ? localStorage.removeItem(P+k) : localStorage.setItem(P+k,v)}catch(e){}},
+  };
+
+  // ---- build fill-in tables ----
+  document.querySelectorAll('.gen').forEach(div=>{
+    const id=div.dataset.id, cols=JSON.parse(div.dataset.cols), rows=JSON.parse(div.dataset.rows);
+    const t=document.createElement('table'); t.className='fill';
+    let h='<tr><th>'+(div.dataset.head||'')+'</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+    rows.forEach((r,ri)=>{
+      h+='<tr><td>'+r+'</td>'+cols.map((c,ci)=>
+        '<td><input class="cell" data-k="'+id+'-r'+ri+'c'+ci+'" data-label="'+(r+' / '+c).replace(/"/g,'&quot;')+'"></td>').join('')+'</tr>';
+    });
+    t.innerHTML=h; div.appendChild(t);
+  });
+
+  // ---- persistence ----
+  document.querySelectorAll('textarea[data-k], input.cell').forEach(el=>{
+    const v=store.get(el.dataset.k); if(v!=null) el.value=v;
+    el.addEventListener('input',()=>{store.set(el.dataset.k, el.value); updateProgress();});
+  });
+  document.querySelectorAll('.mcq input[type=radio]').forEach(r=>{
+    if(store.get('mcq:'+r.name)===r.value) r.checked=true;
+    r.addEventListener('change',()=>{store.set('mcq:'+r.name, r.value); updateProgress();});
+  });
+
+  // ---- solutions (one at a time, never automatic) ----
+  document.querySelectorAll('.solbtn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const sol=b.closest('.q').querySelector('.sol');
+      sol.hidden=!sol.hidden; b.textContent=sol.hidden?'Show solution':'Hide solution';
+    });
+  });
+
+  // ---- progress ----
+  function answered(q){
+    if(q.querySelector('.mcq input:checked')) return true;
+    return [...q.querySelectorAll('textarea[data-k], input.cell')].some(e=>e.value.trim()!=='');
+  }
+  function updateProgress(){
+    const exam=[...document.querySelectorAll('.q')].filter(q=>!q.id.startsWith('X'));
+    const extra=[...document.querySelectorAll('.q')].filter(q=>q.id.startsWith('X'));
+    document.getElementById('progress').textContent =
+      'Exam '+exam.filter(answered).length+'/'+exam.length+' · Extra '+extra.filter(answered).length+'/'+extra.length;
+  }
+  updateProgress();
+
+  // ---- reset ----
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    if(!confirm('Clear ALL your saved answers on this page?')) return;
+    try{Object.keys(localStorage).filter(k=>k.startsWith(P)&&k!==P+'theme').forEach(k=>localStorage.removeItem(k));}catch(e){}
+    document.querySelectorAll('textarea[data-k], input.cell').forEach(e=>e.value='');
+    document.querySelectorAll('.mcq input').forEach(r=>r.checked=false);
+    document.querySelectorAll('.sol').forEach(s=>s.hidden=true);
+    document.querySelectorAll('.solbtn').forEach(b=>b.textContent='Show solution');
+    updateProgress();
+  });
+
+  // ---- export ----
+  function buildExport(){
+    let out='CSE320 Mock Final, my answers\n';
+    document.querySelectorAll('.q').forEach(q=>{
+      const lines=[];
+      q.querySelectorAll('.mcq').forEach(m=>{
+        const c=m.querySelector('input:checked'); const name=m.dataset.k;
+        lines.push('  '+name+': '+(c?c.value:'(no answer)'));
+      });
+      q.querySelectorAll('input.cell').forEach(e=>{ if(e.value.trim()) lines.push('  ['+e.dataset.label.replace(/<[^>]+>/g,'')+'] '+e.value.trim()); });
+      q.querySelectorAll('textarea[data-k]').forEach(e=>{ if(e.value.trim()) lines.push('  '+e.value.trim().replace(/\n/g,'\n  ')); });
+      const any=lines.some(l=>!l.endsWith('(no answer)'));
+      if(any) out+='\n== '+q.id+' ==\n'+lines.join('\n')+'\n';
+    });
+    return out;
+  }
+  const modal=document.getElementById('modal'), ta=document.getElementById('exportText');
+  function copy(){
+    ta.select();
+    const done=()=>document.getElementById('modalNote').textContent='Copied to the clipboard. Paste it into the chat to get graded.';
+    const fail=()=>document.getElementById('modalNote').textContent='Select all the text below and copy it manually (Ctrl+C).';
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ta.value).then(done,()=>{try{document.execCommand('copy')?done():fail()}catch(e){fail()}});}
+    else{try{document.execCommand('copy')?done():fail()}catch(e){fail()}}
+  }
+  document.getElementById('exportBtn').addEventListener('click',()=>{ta.value=buildExport(); modal.classList.add('show'); copy();});
+  document.getElementById('copyAgain').addEventListener('click',copy);
+  document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+  modal.addEventListener('click',e=>{if(e.target===modal) modal.classList.remove('show');});
+
+  // ---- theme ----
+  const root=document.documentElement;
+  const savedTheme=store.get('theme');
+  if(savedTheme) root.dataset.theme=savedTheme;
+  else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme='dark';
+  document.getElementById('themeBtn').addEventListener('click',()=>{
+    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark'; store.set('theme',root.dataset.theme);
+  });
+
+  // ---- timer (120 min countdown) ----
+  let remaining=120*60, tick=null; const tEl=document.getElementById('timer'), tBtn=document.getElementById('timerBtn');
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  tBtn.addEventListener('click',()=>{
+    if(tick){clearInterval(tick); tick=null; tBtn.textContent='Resume'; return;}
+    tBtn.textContent='Pause';
+    tick=setInterval(()=>{ remaining=Math.max(0,remaining-1); tEl.textContent=fmt(remaining);
+      if(!remaining){clearInterval(tick); tick=null; tBtn.textContent='Done'; tEl.style.color='crimson';}},1000);
+  });
+  tEl.addEventListener('dblclick',()=>{clearInterval(tick); tick=null; remaining=120*60; tEl.textContent=fmt(remaining); tEl.style.color=''; tBtn.textContent='Start';});
+  tEl.title='Countdown timer: double-click to reset';
+})();
+</script>
+</body>
+</html>

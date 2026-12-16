@@ -1,0 +1,22 @@
+# Ignore everything at the repo root by default…
+/*
+
+# …except the published study hub and repo plumbing
+!/.gitignore
+!/index.html
+!/Exam Preparation/
+
+# Defense in depth: never commit raw course material, even inside Exam Preparation/
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.png
+*.jpg
+*.jpeg
+*.heic
+*Midterm*
+*midterm*
+*Breakdown*
+*breakdown*

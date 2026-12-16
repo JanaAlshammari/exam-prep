@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Preparation · Study Hub</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1f23; --muted:#5d6470; --line:#dcdad3;
+  --accent:#2f5bd3; --accent-soft:#e7edfc; --tabbar:#e9e7e1; --tab:#dedbd3;
+}
+[data-theme="dark"]{
+  --bg:#15171b; --card:#1d2026; --ink:#e6e7ea; --muted:#9aa1ad; --line:#323640;
+  --accent:#86a5ff; --accent-soft:#232c45; --tabbar:#101215; --tab:#191b20;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+
+/* ---------- browser-style tab strip ---------- */
+.tabbar{background:var(--tabbar);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabbar .in{max-width:1000px;margin:0 auto;padding:.5rem 1rem 0;display:flex;align-items:flex-end;gap:.5rem}
+.brand{font-weight:700;font-size:.95rem;padding:0 .6rem .55rem 0;white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;flex:1;scrollbar-width:thin;padding-top:1px}
+.tab{border:1px solid transparent;border-bottom:none;background:var(--tab);border-radius:10px 10px 0 0;
+  padding:.45rem 1rem;font-size:.88rem;white-space:nowrap;color:var(--muted);display:flex;gap:.45rem;align-items:center;
+  max-width:260px;position:relative;top:1px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:600}
+.tab .code{font-family:"Cascadia Code",Consolas,Menlo,monospace;font-size:.78rem;color:var(--accent)}
+.tab .nm{overflow:hidden;text-overflow:ellipsis}
+.themeBtn{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:.25rem .6rem;margin-bottom:.45rem;font-size:.85rem}
+
+/* ---------- panels ---------- */
+main{max-width:1000px;margin:0 auto;padding:1.6rem 1rem 4rem}
+.panel h1{margin:0 0 .2rem;font-size:1.5rem}
+.panel .sub{color:var(--muted);margin:0 0 1.4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:1.1rem 1.2rem;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.card .ic{font-size:1.5rem;line-height:1}
+.card h2{margin:.5rem 0 .25rem;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.card .go{display:inline-block;margin-top:.7rem;color:var(--accent);font-weight:600;font-size:.9rem}
+.empty{color:var(--muted)}
+footer{max-width:1000px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font-size:.82rem}
+</style>
+</head>
+<body>
+
+<header class="tabbar"><div class="in">
+  <span class="brand">📚 Exam Prep</span>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Courses"></div>
+  <button class="themeBtn" id="themeBtn" title="Toggle light/dark">◐</button>
+</div></header>
+
+<main id="panels"></main>
+<footer>Your answers are saved in this browser only. Use <b>Export answers</b> inside a page to move them between devices.</footer>
+
+<script>
+/* =====================================================================
+   COURSE REGISTRY: the only thing you edit to add a course.
+   1. Create  Exam Preparation/<folder>/  and put the course's pages in it.
+   2. Add one object below. Tabs and cards are generated automatically.
+   ===================================================================== */
+const COURSES = [
+  {
+    id: "cse320",                               // used in the URL: index.html#cse320
+    code: "CSE320",
+    name: "Computer Organization",
+    folder: "CSE320-Computer-Organization",
+    blurb: "MIPS ISA, ALU & arithmetic, single-cycle datapath, pipelining, caches.",
+    resources: [
+      { icon: "📝", title: "Mock Final Exam", file: "mock_exam.html",
+        desc: "Timed 40-point exam laid out by learning outcome, plus 20 extra practice problems." },
+      { icon: "🗂️", title: "Test Bank", file: "test_bank.html",
+        desc: "61 problems across Core, Applied and Challenge levels, with topic filters and step-by-step solutions." }
+    ]
+  }
+  // , { id: "cse3xx", code: "CSE3XX", name: "Next Course", folder: "CSE3XX-Next-Course", blurb: "…",
+  //     resources: [ { icon: "📝", title: "Mock Exam", file: "mock_exam.html", desc: "…" } ] }
+];
+
+/* ---------------- rendering (no edits needed below) ---------------- */
+(function () {
+  const THEME_KEY = "cse320-mock-v1:theme";      // shared with the study pages
+  const LAST_KEY  = "exam-hub:lastTab";
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const tabsEl = document.getElementById("tabs"), panelsEl = document.getElementById("panels");
+
+  COURSES.forEach(c => {
+    const tab = document.createElement("button");
+    tab.className = "tab"; tab.id = "tab-" + c.id; tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", "panel-" + c.id); tab.dataset.id = c.id; tab.title = c.code + ": " + c.name;
+    tab.innerHTML = '<span class="code">' + esc(c.code) + '</span><span class="nm">' + esc(c.name) + "</span>";
+    tab.addEventListener("click", () => select(c.id, true));
+    tabsEl.appendChild(tab);
+
+    const panel = document.createElement("section");
+    panel.className = "panel"; panel.id = "panel-" + c.id;
+    panel.setAttribute("role", "tabpanel"); panel.setAttribute("aria-labelledby", tab.id); panel.hidden = true;
+    const base = encodeURIComponent(c.folder) + "/";
+    const cards = (c.resources || []).map(r =>
+      '<a class="card" href="' + base + encodeURIComponent(r.file) + '">' +
+        '<div class="ic">' + esc(r.icon || "📄") + "</div><h2>" + esc(r.title) + "</h2>" +
+        "<p>" + esc(r.desc || "") + '</p><span class="go">Open →</span></a>').join("");
+    panel.innerHTML = "<h1>" + esc(c.code) + " · " + esc(c.name) + "</h1>" +
+      '<p class="sub">' + esc(c.blurb || "") + "</p>" +
+      (cards ? '<div class="cards">' + cards + "</div>" : '<p class="empty">No resources yet.</p>');
+    panelsEl.appendChild(panel);
+  });
+
+  function select(id, focus) {
+    if (!COURSES.some(c => c.id === id)) id = COURSES[0].id;
+    tabsEl.querySelectorAll(".tab").forEach(t => {
+      const on = t.dataset.id === id;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panelsEl.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== "panel-" + id);
+    const c = COURSES.find(c => c.id === id);
+    document.title = c.code + " · Exam Preparation";
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    store.set(LAST_KEY, id);
+  }
+
+  // keyboard: ←/→/Home/End across tabs
+  tabsEl.addEventListener("keydown", e => {
+    const ids = COURSES.map(c => c.id), cur = ids.indexOf(document.activeElement.dataset.id);
+    if (cur < 0) return;
+    let n = null;
+    if (e.key === "ArrowRight") n = (cur + 1) % ids.length;
+    else if (e.key === "ArrowLeft") n = (cur - 1 + ids.length) % ids.length;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = ids.length - 1;
+    if (n !== null) { e.preventDefault(); select(ids[n], true); }
+  });
+  window.addEventListener("hashchange", () => select(location.hash.slice(1), false));
+
+  // theme
+  const root = document.documentElement, t = store.get(THEME_KEY);
+  if (t) root.dataset.theme = t;
+  else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; store.set(THEME_KEY, root.dataset.theme);
+  });
+
+  select(location.hash.slice(1) || store.get(LAST_KEY) || COURSES[0].id, false);
+})();
+</script>
+</body>
+</html>

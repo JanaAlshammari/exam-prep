@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE320 Computer Organization: Test Bank</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1f23; --muted:#5d6470; --line:#dcdad3;
+  --accent:#2f5bd3; --accent-soft:#e7edfc; --flag:#b4541a; --flag-soft:#fbeee3;
+  --sol:#f1f7ef; --sol-line:#9cc48f; --rule:#fff7e0; --rule-line:#e0c070; --code:#f2f1ec; --input:#fffdf8;
+  --core:#2c7a4b; --applied:#2f5bd3; --challenge:#a3324a;
+}
+[data-theme="dark"]{
+  --bg:#15171b; --card:#1d2026; --ink:#e6e7ea; --muted:#9aa1ad; --line:#323640;
+  --accent:#86a5ff; --accent-soft:#232c45; --flag:#f0a06a; --flag-soft:#3a2a1f;
+  --sol:#1c2a1d; --sol-line:#4f7d47; --rule:#2e2a1a; --rule-line:#7d6a32; --code:#24272e; --input:#191c21;
+  --core:#7fd38f; --applied:#86a5ff; --challenge:#f08aa0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+code,pre,.mono,textarea{font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1000px;margin:0 auto;padding:.55rem 1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.topbar h1{font-size:1rem;margin:0 .4rem 0 0;white-space:nowrap}
+.navlink{font-size:.85rem;text-decoration:none;padding:.2rem .6rem;border:1px solid var(--line);border-radius:7px}
+.spacer{flex:1}
+.progress{font-size:.82rem;color:var(--muted)}
+button{font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:.3rem .7rem}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="dark"] button.primary{color:#10131a}
+main{max-width:1000px;margin:0 auto;padding:1.2rem 1rem 5rem}
+.intro,.q,.sec-head,.filters{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.intro{padding:1.1rem 1.3rem;margin-bottom:1rem}
+.intro h2{margin:.1rem 0 .4rem;font-size:1.35rem}
+.intro p{margin:.4rem 0}
+.filters{padding:.8rem 1.1rem;margin-bottom:1.2rem;position:sticky;top:3.1rem;z-index:5}
+.frow{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;margin:.2rem 0}
+.frow .lbl{font-size:.8rem;color:var(--muted);width:4.6rem}
+.chip{font-size:.8rem;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;user-select:none}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.count{font-size:.82rem;color:var(--muted);margin-left:auto}
+table{border-collapse:collapse;width:100%;margin:.5rem 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:.28rem .45rem;text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:600}
+.sec-head{padding:.9rem 1.2rem;margin:2rem 0 1rem;border-left:5px solid var(--accent)}
+.sec-head.core{border-left-color:var(--core)} .sec-head.applied{border-left-color:var(--applied)} .sec-head.challenge{border-left-color:var(--challenge)}
+.sec-head h2{margin:0;font-size:1.25rem}
+.sec-head .meta{color:var(--muted);font-size:.9rem}
+.q{padding:1rem 1.2rem;margin:0 0 1rem}
+.q.isdone{opacity:.72}
+.qhead{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin-bottom:.4rem}
+.qid{font-weight:700}
+.badge{font-size:.74rem;padding:.06rem .45rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.core{color:var(--core);border-color:var(--core)} .badge.applied{color:var(--applied);border-color:var(--applied)} .badge.challenge{color:var(--challenge);border-color:var(--challenge)}
+.badge.flag{background:var(--flag-soft);color:var(--flag);border-color:transparent}
+.prompt p{margin:.35rem 0}
+pre{background:var(--code);padding:.55rem .8rem;border-radius:8px;overflow-x:auto;font-size:.87rem;line-height:1.45;margin:.45rem 0}
+code{background:var(--code);padding:0 .25rem;border-radius:4px;font-size:.9em}
+pre code{background:none;padding:0}
+textarea{width:100%;min-height:90px;margin-top:.55rem;padding:.55rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink);font-size:.88rem;line-height:1.45;resize:vertical}
+.actions{display:flex;gap:.6rem;margin-top:.55rem;flex-wrap:wrap;align-items:center}
+.actions label{font-size:.84rem;color:var(--muted);cursor:pointer}
+.sol{margin-top:.7rem;background:var(--sol);border:1px solid var(--sol-line);border-radius:9px;padding:.75rem 1rem}
+.rule{background:var(--rule);border:1px solid var(--rule-line);border-radius:8px;padding:.5rem .8rem;margin-bottom:.6rem}
+.rule .t,.steps-t{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.15rem}
+.steps{margin:.2rem 0 .4rem;padding-left:1.3rem}
+.steps li{margin:.3rem 0}
+.final{margin:.5rem 0 0;font-weight:600}
+.why{font-size:.9rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal.show{display:flex}
+.modal .box{background:var(--card);border-radius:12px;max-width:760px;width:100%;padding:1rem 1.2rem;border:1px solid var(--line)}
+.modal textarea{min-height:320px}
+.hidden{display:none!important}
+@media print{.topbar,.filters,.actions,.sol{display:none!important}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <h1>CSE320 · Test Bank</h1>
+  <a class="navlink" href="../index.html#cse320" title="Back to the study hub">⌂ Study Hub</a>
+  <a class="navlink" href="mock_exam.html">← Mock Final Exam</a>
+  <span class="spacer"></span>
+  <span class="progress" id="progress"></span>
+  <button id="exportBtn" class="primary" title="Collect your answers as text to paste back for grading">Export answers</button>
+  <button id="resetBtn">Reset answers</button>
+  <button id="themeBtn" title="Toggle light/dark">◐</button>
+</div></div>
+
+<main>
+<section class="intro">
+  <h2>Test Bank: Problem-Solving Practice</h2>
+  <p>These questions are all new: none of them repeats a question from the <a href="mock_exam.html">Mock Final Exam</a>, including its extra-practice problems. More of them come from the heavily weighted outcomes (2.1 application, plus 2.2/2.3 datapath and control, 18 points together). Topics you annotated in the slides are marked <span class="badge flag">★ flagged</span> with the slide reference.</p>
+  <p>Every solution is hidden until you open it. Each one starts with the <b>formula or rule</b> and then works <b>step by step</b> to the answer. Your work saves automatically in this browser. Use <b>Mark done</b> to track progress and <b>Export answers</b> to paste your work back to me for grading.</p>
+</section>
+
+<section class="filters" id="filters">
+  <div class="frow"><span class="lbl">Topic</span>
+    <span class="chip on" data-topic="all">All</span>
+    <span class="chip" data-topic="perf">Performance</span>
+    <span class="chip" data-topic="mips">MIPS ISA &amp; Programming</span>
+    <span class="chip" data-topic="arith">Integer Arithmetic &amp; ALU</span>
+    <span class="chip" data-topic="fp">Floating Point</span>
+    <span class="chip" data-topic="dp">Datapath &amp; Control</span>
+    <span class="chip" data-topic="pipe">Pipelining &amp; Hazards</span>
+    <span class="chip" data-topic="cache">Memory &amp; Caches</span>
+    <span class="chip" data-topic="concept">Concepts (Ch1)</span>
+  </div>
+  <div class="frow"><span class="lbl">Level</span>
+    <span class="chip on" data-level="all">All</span>
+    <span class="chip" data-level="core">Core Drills</span>
+    <span class="chip" data-level="applied">Applied / Multi-Step</span>
+    <span class="chip" data-level="challenge">Challenge</span>
+    <span class="lbl" style="width:auto;margin-left:.8rem"><label><input type="checkbox" id="hideDone"> hide done</label></span>
+    <span class="lbl" style="width:auto"><label><input type="checkbox" id="flagOnly"> ★ flagged only</label></span>
+    <span class="count" id="count"></span>
+  </div>
+</section>
+
+<!-- ======================================================= CORE ======================================================= -->
+<div class="sec-head core" data-sec="core"><h2>Core Drills</h2><div class="meta">Single-concept calculations and rules. Get these fast and automatic.</div></div>
+
+<article class="q" id="G1" data-topic="concept" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">G1</span><span class="badge core">Core</span><span class="badge">Concepts</span><span class="badge flag">★ Ch1 p15 Eight Great Ideas</span></div>
+  <div class="prompt"><p>Match each example to the Great Idea it illustrates: (a) an L1/L2/L3 cache in front of DRAM; (b) a quad-core CPU running 4 threads; (c) guessing a branch outcome and fetching ahead; (d) RAID or ECC memory; (e) optimizing the hardware adder because add is the most frequent instruction; (f) the ISA hiding the transistor-level details from programmers.</p></div>
+  <textarea data-k="G1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>The eight ideas: Design for Moore's Law · Use Abstraction · Make the Common Case Fast · Performance via Parallelism · Performance via Pipelining · Performance via Prediction · Hierarchy of Memories · Dependability via Redundancy.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) Small fast memory close to the CPU and larger slower memory farther away → <b>Hierarchy of memories</b>.</li>
+      <li>(b) Several whole tasks running at the same time on separate cores → <b>Performance via parallelism</b>. This is not pipelining: no stages overlap.</li>
+      <li>(c) Acting before you know the answer, and only paying when the guess is wrong → <b>Performance via prediction</b>.</li>
+      <li>(d) Extra components or bits that let the system survive a failure → <b>Dependability via redundancy</b>.</li>
+      <li>(e) Speeding up the frequent operation → <b>Make the common case fast</b>.</li>
+      <li>(f) Hiding lower-level detail behind an interface → <b>Use abstraction</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="G2" data-topic="concept" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">G2</span><span class="badge core">Core</span><span class="badge">Concepts</span><span class="badge flag">★ Ch1 p6–10 Classes / PostPC (highlighted)</span></div>
+  <div class="prompt"><p>Classify each as personal computer, server, supercomputer, embedded computer, PMD, or warehouse-scale computer (cloud): (a) a microwave oven controller; (b) a smartphone; (c) the data center behind Gmail; (d) a machine running a national weather simulation; (e) a laptop running office software. Also explain what the Moore's Law poll question was testing.</p></div>
+  <textarea data-k="G2"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>The classes differ in purpose and constraints. <b>Embedded</b>: hidden inside a system, one job, strict power/cost limits. <b>PMD</b>: battery-powered and connected to the Internet. <b>Server</b>: network-based, high capacity and reliability. <b>Supercomputer</b>: highest capability, scientific computing. <b>WSC</b>: thousands of servers acting as one (cloud/SaaS). <b>Moore's Law</b>: the number of transistors per chip doubles about every 2 years.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) A dedicated single job with tight power and cost limits → <b>embedded</b>.</li>
+      <li>(b) Battery-operated and connected to the Internet → <b>PMD</b>.</li>
+      <li>(c) Thousands of servers providing SaaS → <b>warehouse-scale computer</b> (cloud).</li>
+      <li>(d) High-end scientific calculation → <b>supercomputer</b>.</li>
+      <li>(e) General purpose, running a variety of software, with a cost/performance tradeoff → <b>personal computer</b>.</li>
+      <li>Moore's Law is about the <b>transistor count</b> doubling every two years, not cost doubling. You boxed this answer in the poll question.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="P1" data-topic="perf" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">P1</span><span class="badge core">Core</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p33 clock period/rate (F = 1/T note)</span></div>
+  <div class="prompt"><p>(a) A clock period is 250 ps. What is the clock rate? (b) A clock is 1.6 GHz. What is its period in ps? (c) A program uses 3×10⁹ cycles and takes 1.5 s. What is the clock rate?</p></div>
+  <textarea data-k="P1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>Clock rate f = 1 / clock period T. CPU time = clock cycles / clock rate, so clock rate = cycles / time. (1 ps = 10⁻¹² s, 1 GHz = 10⁹ Hz.)</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) f = 1 / (250 × 10⁻¹² s) = 0.004 × 10¹² Hz = 4 × 10⁹ Hz = <b>4 GHz</b>.</li>
+      <li>(b) T = 1 / (1.6 × 10⁹) s = 0.625 × 10⁻⁹ s = 0.625 ns = <b>625 ps</b>.</li>
+      <li>(c) f = 3×10⁹ cycles / 1.5 s = <b>2×10⁹ Hz = 2 GHz</b>.</li>
+    </ol>
+    <p class="why">Check: a shorter period always means a higher frequency. Units are where people slip, so keep the powers of ten written out.</p>
+  </div>
+</article>
+
+<article class="q" id="P2" data-topic="perf" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">P2</span><span class="badge core">Core</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p37 CPU time formula (highlighted)</span></div>
+  <div class="prompt"><p>A program executes 2×10⁹ instructions with an average CPI of 1.5 on a 3 GHz processor. (a) What is the CPU time? (b) An optimization lowers CPI to 1.2 at the same clock. What is the new time, and what is the speedup?</p></div>
+  <textarea data-k="P2"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>CPU Time = Instruction Count × CPI × Clock Cycle Time = (IC × CPI) / Clock Rate. Speedup = Time<sub>old</sub> / Time<sub>new</sub>.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Cycles = IC × CPI = 2×10⁹ × 1.5 = 3×10⁹ cycles.</li>
+      <li>Time = 3×10⁹ / 3×10⁹ Hz = <b>1.0 s</b>.</li>
+      <li>New cycles = 2×10⁹ × 1.2 = 2.4×10⁹ → new time = 2.4×10⁹ / 3×10⁹ = <b>0.8 s</b>.</li>
+      <li>Speedup = 1.0 / 0.8 = <b>1.25×</b>. IC and clock rate didn't change, so this is just 1.5/1.2.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="P6" data-topic="perf" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">P6</span><span class="badge core">Core</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p29 your note "both improve / throughput improve, double"</span></div>
+  <div class="prompt"><p>A web server handles independent requests. Say what happens to <b>response time</b> and to <b>throughput</b> when you (a) replace the processor with a 2× faster version, and (b) add a second identical processor.</p></div>
+  <textarea data-k="P6"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Definitions</span><b>Response (execution) time</b> = how long one task takes. <b>Throughput</b> = total work done per unit time (tasks/hour).</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) A faster processor finishes each request sooner, so <b>response time decreases</b>. Because each request is shorter, more finish per second, so <b>throughput increases too</b>. Both improve.</li>
+      <li>(b) A second processor doesn't make any single request run faster, so <b>response time is unchanged</b> (unless requests were waiting in a queue). Twice as many requests run at once, so <b>throughput roughly doubles</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="M1" data-topic="mips" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">M1</span><span class="badge core">Core</span><span class="badge">MIPS</span><span class="badge flag">★ Ch2 p38–40 R/I formats · p65 format summary</span></div>
+  <div class="prompt"><p>Decode these machine words into MIPS assembly: (a) <code>0x00A63820</code> (b) <code>0xAE0BFFFC</code></p></div>
+  <textarea data-k="M1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>R-format: op(6) rs(5) rt(5) rd(5) shamt(5) funct(6). I-format: op(6) rs(5) rt(5) immediate(16). op = 0 means R-format, and funct picks the operation (32 = add, 34 = sub). op 35 = lw, 43 = sw. Registers: $a0–$a3 = 4–7, $t0–$t7 = 8–15, $s0–$s7 = 16–23.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) Hex → binary: 0000 0000 1010 0110 0011 1000 0010 0000.</li>
+      <li>Split 6|5|5|5|5|6: <code>000000 | 00101 | 00110 | 00111 | 00000 | 100000</code> → op 0, rs 5, rt 6, rd 7, shamt 0, funct 32.</li>
+      <li>op 0 + funct 32 → <b>add</b>. rd = 7 ($a3), rs = 5 ($a1), rt = 6 ($a2) → <b><code>add $a3, $a1, $a2</code></b>.</li>
+      <li>(b) Binary: 1010 1110 0000 1011 1111 1111 1111 1100 → <code>101011 | 10000 | 01011 | 1111111111111100</code>.</li>
+      <li>op 43 → <b>sw</b>; rs 16 = $s0 (base), rt 11 = $t3 (data to store).</li>
+      <li>Immediate 0xFFFC has MSB 1, so it is negative: invert → 0x0003, +1 → 4, so the value is −4.</li>
+      <li>Result: <b><code>sw $t3, -4($s0)</code></b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="M3" data-topic="mips" data-level="core">
+  <div class="qhead"><span class="qid">M3</span><span class="badge core">Core</span><span class="badge">MIPS</span></div>
+  <div class="prompt"><p>Encode <code>addi $s2, $t1, -6</code> in binary and hex.</p></div>
+  <textarea data-k="M3"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>I-format: op | rs | rt | imm16. For addi, op = 8, <b>rs = source</b>, <b>rt = destination</b>. A negative immediate is stored as 16-bit two's complement: invert the bits of |x| and add 1.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>op = 8 → 001000. rs = $t1 = 9 → 01001. rt = $s2 = 18 → 10010.</li>
+      <li>−6: +6 = 0000 0000 0000 0110 → invert: 1111 1111 1111 1001 → +1: <b>1111 1111 1111 1010</b> (0xFFFA).</li>
+      <li>Concatenate: 001000 01001 10010 1111111111111010.</li>
+      <li>Regroup into nibbles: 0010 0001 0011 0010 1111 1111 1111 1010 → <b>0x2132FFFA</b>.</li>
+    </ol>
+    <p class="why">The most common error is putting the destination in rs. In I-format, the destination is always rt.</p>
+  </div>
+</article>
+
+<article class="q" id="M4" data-topic="mips" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">M4</span><span class="badge core">Core</span><span class="badge">MIPS</span><span class="badge flag">★ Ch2 p33–36 two's complement / sign extension</span></div>
+  <div class="prompt"><p>(a) What decimal value is the 32-bit word 0xFFFFFFE7? (b) Sign-extend the 8-bit value 1110 0111 to 16 bits. (c) Zero-extend it to 16 bits and give the decimal value. (d) What is the range of a 16-bit immediate in <code>addi</code>?</p></div>
+  <textarea data-k="M4"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>Two's complement value: x = −x<sub>n−1</sub>·2<sup>n−1</sup> + Σ x<sub>i</sub>·2<sup>i</sup>. To negate, invert and add 1. <b>Sign extension</b> copies the sign bit to the left and keeps the value. <b>Zero extension</b> fills with 0s (unsigned). An n-bit range is −2<sup>n−1</sup> … 2<sup>n−1</sup>−1.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) The MSB is 1, so the value is negative. Invert 0xFFFFFFE7 → 0x00000018 (24); +1 → 25. Value = <b>−25</b>.</li>
+      <li>(b) The sign bit is 1, so copy 1s to the left: <b>1111 1111 1110 0111</b> (still −25).</li>
+      <li>(c) Fill with 0s: <b>0000 0000 1110 0111</b> = 128 + 64 + 32 + 4 + 2 + 1 = <b>231</b>.</li>
+      <li>(d) n = 16 → <b>−32,768 to +32,767</b>.</li>
+    </ol>
+    <p class="why">This is why <code>lb</code> (sign-extends) and <code>lbu</code> (zero-extends) give different results for the same byte.</p>
+  </div>
+</article>
+
+<article class="q" id="M5" data-topic="mips" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">M5</span><span class="badge core">Core</span><span class="badge">MIPS</span><span class="badge flag">★ Ch2 p41–45 logical ops (NOR note) · p42 shifts</span></div>
+  <div class="prompt"><p>$t1 = 0x00003C0F, $t2 = 0x00000FF0. Give $t0 (hex) after each of these, run separately: (a) <code>and $t0,$t1,$t2</code> (b) <code>or $t0,$t1,$t2</code> (c) <code>nor $t0,$t1,$zero</code> (d) <code>sll $t0,$t1,4</code> (e) <code>srl $t0,$t1,8</code></p></div>
+  <textarea data-k="M5"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>AND keeps a bit only where both are 1 (masking). OR sets a bit where either is 1. <code>a NOR 0 = NOT a</code>. <code>sll</code> by i multiplies by 2<sup>i</sup>. <code>srl</code> by i shifts right and fills with 0s. One hex digit = 4 bits.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Write the low 16 bits: $t1 = 0011 1100 0000 1111, $t2 = 0000 1111 1111 0000.</li>
+      <li>(a) AND bit by bit: 0000 1100 0000 0000 → <b>0x00000C00</b>.</li>
+      <li>(b) OR: 0011 1111 1111 1111 → <b>0x00003FFF</b>.</li>
+      <li>(c) NOT 0x00003C0F: invert every hex digit (0↔F, 3↔C, C↔3, F↔0) → <b>0xFFFFC3F0</b>.</li>
+      <li>(d) Shifting left 4 bits shifts one hex digit: <b>0x0003C0F0</b> (= ×16).</li>
+      <li>(e) Shifting right 8 bits drops two hex digits: <b>0x0000003C</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="M12" data-topic="mips" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">M12</span><span class="badge core">Core</span><span class="badge">MIPS</span><span class="badge flag">★ Ch2 p70 Addressing Mode Summary · p68</span></div>
+  <div class="prompt"><p>Name the addressing mode, and the bit width of any constant field, for: (a) <code>addi $t0,$t1,7</code> (b) <code>add $t0,$t1,$t2</code> (c) <code>lw $t0,12($s1)</code> (d) <code>bne $t0,$t1,L</code> (e) <code>jal F</code></p></div>
+  <textarea data-k="M12"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>There are 5 MIPS modes. <b>Immediate</b>: operand in the instruction. <b>Register</b>: operands in registers. <b>Base (displacement)</b>: address = reg + offset. <b>PC-relative</b>: target = PC+4 + offset×4. <b>Pseudodirect</b>: target = PC+4[31:28] ∥ address×4.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) The constant 7 is inside the instruction → <b>immediate</b>, 16 bits.</li>
+      <li>(b) All operands are registers → <b>register</b> addressing, no constant.</li>
+      <li>(c) Address = $s1 + 12 → <b>base/displacement</b>, 16-bit offset.</li>
+      <li>(d) Branch target relative to PC+4 → <b>PC-relative</b>, 16-bit word offset.</li>
+      <li>(e) J-format with a 26-bit word address joined to the top 4 bits of PC+4 → <b>pseudodirect</b>, 26 bits.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="A1" data-topic="arith" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">A1</span><span class="badge core">Core</span><span class="badge">ALU</span><span class="badge flag">★ B.5 p6–9 1-bit ALU tables</span></div>
+  <div class="prompt"><p>For one bit slice of the MIPS ALU with <b>a = 1, b = 0</b>, give Result (and CarryOut where it applies) for each control setting:</p>
+  <table class="mono" style="max-width:520px"><tr><th></th><th>Ainvert</th><th>Binvert</th><th>Operation</th><th>CarryIn</th></tr>
+  <tr><td>(i)</td><td>0</td><td>0</td><td>00</td><td>–</td></tr><tr><td>(ii)</td><td>0</td><td>0</td><td>01</td><td>–</td></tr>
+  <tr><td>(iii)</td><td>0</td><td>0</td><td>10</td><td>0</td></tr><tr><td>(iv)</td><td>0</td><td>1</td><td>10</td><td>1</td></tr>
+  <tr><td>(v)</td><td>1</td><td>1</td><td>00</td><td>–</td></tr></table></div>
+  <textarea data-k="A1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>Ainvert and Binvert first pass a or ā, b or b̄. Operation then selects: 00 = AND, 01 = OR, 10 = full adder (Sum = x⊕y⊕Cin, Cout = majority), 11 = Less. Full-adder sum of three bits = (count of 1s) mod 2, and carry = 1 if the count is ≥ 2.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(i) AND: 1·0 = <b>0</b>.</li>
+      <li>(ii) OR: 1 + 0 = <b>1</b>.</li>
+      <li>(iii) Add 1 + 0 + Cin 0: one 1 → Result <b>1</b>, CarryOut <b>0</b>.</li>
+      <li>(iv) b is inverted → b̄ = 1. Add 1 + 1 + Cin 1: three 1s → Result <b>1</b>, CarryOut <b>1</b>. This is the subtraction slice: a − b = a + b̄ + 1.</li>
+      <li>(v) Both inverted: ā = 0, b̄ = 1, then AND → <b>0</b>. That is NOR(1,0) = 0 ✓.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="A6" data-topic="arith" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">A6</span><span class="badge core">Core</span><span class="badge">Arithmetic</span><span class="badge flag">★ Ch3 p8 HI/LO (highlighted "test HI for overflow")</span></div>
+  <div class="prompt"><p>$s0 = 0x00010000, $s1 = 0x00030000. After <code>mult $s0, $s1</code>, what are HI and LO? What does <code>mflo $t0</code> put in $t0? What would the pseudo-instruction <code>mul $t0,$s0,$s1</code> give, and why is that a problem?</p></div>
+  <textarea data-k="A6"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span><code>mult</code> produces a 64-bit product. HI gets the most-significant 32 bits and LO the least-significant 32 bits. <code>mul rd,rs,rt</code> keeps only the low 32 bits. If HI isn't just the sign extension of LO, the result has overflowed 32 bits.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Convert to powers of two: 0x00010000 = 2¹⁶; 0x00030000 = 3 × 2¹⁶.</li>
+      <li>Product = 3 × 2³² = 0x00000003_00000000 (64-bit).</li>
+      <li>Split: <b>HI = 0x00000003</b>, <b>LO = 0x00000000</b>.</li>
+      <li><code>mflo $t0</code> → $t0 = <b>0</b>. <code>mul</code> also gives <b>0</b>.</li>
+      <li>The true product needs more than 32 bits, so the low word alone is wrong. Software must check HI with <code>mfhi</code> to detect the overflow.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="A7" data-topic="arith" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">A7</span><span class="badge core">Core</span><span class="badge">Arithmetic</span><span class="badge flag">★ B.5 p11 overflow table</span></div>
+  <div class="prompt"><p>32-bit two's complement. Does each operation overflow? (a) 0x7FFFFFF0 + 0x00000020 (b) 0x80000000 − 0x00000001 (c) 0xFFFFFFFF + 0x00000001. Is a carry-out the same thing as overflow? What does <code>add</code> do on overflow, compared with <code>addu</code>?</p></div>
+  <textarea data-k="A7"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule (overflow table)</span>A+B overflows when A ≥ 0, B ≥ 0 gives a result &lt; 0, or A &lt; 0, B &lt; 0 gives a result ≥ 0. A−B overflows when A ≥ 0, B &lt; 0 gives a result &lt; 0, or A &lt; 0, B ≥ 0 gives a result ≥ 0. Operands of different signs can never overflow an addition.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) pos + pos. Sum = 0x80000010, MSB 1 → negative → <b>overflow</b>.</li>
+      <li>(b) A = −2³¹ (negative), B = +1 → neg − pos. Result 0x7FFFFFFF is positive → <b>overflow</b>.</li>
+      <li>(c) −1 + 1: different signs, so it can't overflow. The bits give 0x00000000 with a carry-out of 1, and the result 0 is correct → <b>no overflow</b>.</li>
+      <li>So <b>carry-out ≠ overflow</b>. Signed overflow = carry into the MSB XOR carry out of the MSB.</li>
+      <li><code>add</code> raises an overflow exception. <code>addu</code> ignores overflow ("no overflow detected", B.5 p2).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="F1" data-topic="fp" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">F1</span><span class="badge core">Core</span><span class="badge">Floating Point</span><span class="badge flag">★ Ch3 p18 IEEE format (circled bias) · Midterm Q21</span></div>
+  <div class="prompt"><p>Convert <b>0.1875</b> to IEEE 754 single precision (fields and hex).</p></div>
+  <textarea data-k="F1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>x = (−1)<sup>S</sup> × (1 + Fraction) × 2<sup>(Exponent − 127)</sup>. Stored exponent = actual + 127 (8 bits), fraction = 23 bits after the hidden 1. To convert a decimal fraction to binary, multiply by 2 repeatedly and take the integer parts.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Fraction to binary: 0.1875×2 = 0.375 → 0; 0.375×2 = 0.75 → 0; 0.75×2 = 1.5 → 1; 0.5×2 = 1.0 → 1. So 0.1875 = <b>0.0011₂</b>.</li>
+      <li>Normalize: move the point right 3 places → 1.1₂ × 2⁻³.</li>
+      <li>S = 0 (positive).</li>
+      <li>Exponent = −3 + 127 = 124 = <b>0111 1100</b>.</li>
+      <li>Fraction = the bits after "1." → <b>1000 0000 0000 0000 0000 000</b>.</li>
+      <li>Assemble: 0 | 01111100 | 1000… → regroup: 0011 1110 0100 0000 … → <b>0x3E400000</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="F3" data-topic="fp" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">F3</span><span class="badge core">Core</span><span class="badge">Floating Point</span><span class="badge flag">★ Ch3 p25 "what number is represented" (handwritten)</span></div>
+  <div class="prompt"><p>What decimal number does the single-precision value <code>0xC1C80000</code> represent?</p></div>
+  <textarea data-k="F3"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>Split into 1 | 8 | 23 bits, then x = (−1)<sup>S</sup> × (1 + Fraction) × 2<sup>(E − 127)</sup>.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Hex → binary: 1100 0001 1100 1000 0000 …</li>
+      <li>S = first bit = <b>1</b> → negative.</li>
+      <li>E = next 8 bits = 1000 0011 = 131 → actual exponent 131 − 127 = <b>4</b>.</li>
+      <li>Fraction = 1001 000… → significand = 1.1001₂.</li>
+      <li>1.1001₂ × 2⁴: move the point 4 places → 11001₂ = 16 + 8 + 1 = 25.</li>
+      <li>Apply the sign → <b>−25.0</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="D1" data-topic="dp" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">D1</span><span class="badge core">Core</span><span class="badge">Datapath</span><span class="badge flag">★ Ch4 p4 instruction execution · p20–25</span></div>
+  <div class="prompt"><p>For the single-cycle datapath, mark which units each instruction <b>actually uses</b>: Instruction memory, register read, sign-extend, ALU, data memory (read/write), register write, branch adder. Instructions: <code>add</code>, <code>lw</code>, <code>sw</code>, <code>beq</code>, <code>j</code>.</p></div>
+  <textarea data-k="D1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>Every instruction is fetched from I-Mem, and PC+4 is computed. After that the class decides: the ALU computes an arithmetic result, a memory address (load/store), or a comparison (branch). Only loads/stores touch data memory. Only instructions that produce a value write a register.</div>
+    <span class="steps-t">Step by step</span>
+    <table class="mono">
+      <tr><th></th><th>I-Mem</th><th>Reg read</th><th>Sign-ext</th><th>ALU</th><th>D-Mem</th><th>Reg write</th><th>Branch adder</th></tr>
+      <tr><td>add</td><td>✓</td><td>rs, rt</td><td>–</td><td>add</td><td>–</td><td>✓ (rd)</td><td>–</td></tr>
+      <tr><td>lw</td><td>✓</td><td>rs</td><td>✓</td><td>address</td><td>read</td><td>✓ (rt)</td><td>–</td></tr>
+      <tr><td>sw</td><td>✓</td><td>rs, rt</td><td>✓</td><td>address</td><td>write</td><td>–</td><td>–</td></tr>
+      <tr><td>beq</td><td>✓</td><td>rs, rt</td><td>✓</td><td>subtract (Zero)</td><td>–</td><td>–</td><td>✓</td></tr>
+      <tr><td>j</td><td>✓</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>– (uses shift-left-2 + PC+4[31:28])</td></tr>
+    </table>
+    <ol class="steps">
+      <li>lw is the only instruction that uses <i>every</i> stage, which is why it sets the single-cycle clock (critical path).</li>
+      <li>sw reads rt as the data to store but writes no register. beq reads both registers to compare them.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="D2" data-topic="dp" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">D2</span><span class="badge core">Core</span><span class="badge">Control</span><span class="badge flag">★ Ch4 p31 control table (RegDst circled) · p39–40 jumps</span></div>
+  <div class="prompt"><p>For the single-cycle datapath <b>with jumps added</b> (Fig. 4.24), give RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, Jump, ALUOp and the 4-bit ALU control for: (a) <code>slt $t0,$s1,$s2</code> (b) <code>lw $t0,8($s0)</code> (c) <code>j Label</code>.</p></div>
+  <textarea data-k="D2"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>RegDst: 1 = rd (R-type), 0 = rt (I-type). ALUSrc: 0 = register, 1 = sign-extended immediate. MemtoReg: 0 = ALU result, 1 = memory data. ALUOp: 00 = add, 01 = subtract, 10 = use funct. ALU control: AND 0000, OR 0001, add 0010, sub 0110, slt 0111. If RegWrite = 0, then RegDst and MemtoReg are X.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) slt is R-type: writes rd (RegDst 1) with the ALU result (MemtoReg 0); two register operands (ALUSrc 0); no memory; ALUOp 10, funct 101010 → ALU control <b>0111</b>.</li>
+      <li>(b) lw: writes rt (RegDst 0) with memory data (MemtoReg 1); offset operand (ALUSrc 1); MemRead 1; ALUOp 00 → <b>0010</b> (add).</li>
+      <li>(c) j: writes nothing and touches no memory. Jump = 1 selects the pseudodirect address. ALU, RegDst, MemtoReg, ALUSrc and ALUOp are X.</li>
+    </ol>
+    <table class="mono"><tr><th></th><th>RegDst</th><th>ALUSrc</th><th>MemtoReg</th><th>RegWrite</th><th>MemRead</th><th>MemWrite</th><th>Branch</th><th>Jump</th><th>ALUOp</th><th>ALU ctl</th></tr>
+      <tr><td>slt</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>10</td><td>0111</td></tr>
+      <tr><td>lw</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>00</td><td>0010</td></tr>
+      <tr><td>j</td><td>X</td><td>X</td><td>X</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>XX</td><td>X</td></tr></table>
+  </div>
+</article>
+
+<article class="q" id="L1" data-topic="pipe" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">L1</span><span class="badge core">Core</span><span class="badge">Pipelining</span><span class="badge flag">★ Ch4 p49 hazard definitions (Arabic notes) · p50–57</span></div>
+  <div class="prompt"><p>Classify each situation as a structural, data or control hazard, and say whether forwarding alone removes the stall.<br>(a) One shared memory for instructions and data; <code>lw</code> is in MEM while a new instruction is being fetched.<br>(b) <code>add $t0,…</code> followed by <code>sub $t1,$t0,$t2</code>.<br>(c) <code>lw $t0,0($s0)</code> followed by <code>add $t1,$t0,$t2</code>.<br>(d) <code>beq $s0,$s1,L</code>: the next instruction is fetched before the outcome is known.</p></div>
+  <textarea data-k="L1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Definitions</span><b>Structural</b>: a required resource is busy, used by two instructions at once. <b>Data</b>: an instruction needs data before it is ready. <b>Control</b>: the next PC depends on a decision (branch) that isn't resolved yet. <b>Forwarding</b> sends a result from a pipeline register to EX, but it can't send a value back in time.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) Two instructions need the same memory in one cycle → <b>structural</b>. Forwarding doesn't help. The fix is separate instruction/data memories (or caches).</li>
+      <li>(b) sub needs $t0 before add writes it back → <b>data</b> hazard. The ALU result is ready at the end of add's EX, so EX/MEM → EX forwarding <b>removes it</b> (0 stalls).</li>
+      <li>(c) <b>Data (load-use)</b>. The value only exists at the end of lw's MEM, but add needs it at the start of its EX in the same cycle, which would mean going backward in time. That's the arrow you marked "هذا خطأ" ("this is wrong"). Result: <b>1 stall even with forwarding</b>.</li>
+      <li>(d) <b>Control</b> hazard. Forwarding is irrelevant. Use stalls, branch prediction, or resolve the branch earlier in ID.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="L2" data-topic="pipe" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">L2</span><span class="badge core">Core</span><span class="badge">Pipelining</span><span class="badge flag">★ Ch4 p43–47 speedup (800/4 = 200 note)</span></div>
+  <div class="prompt"><p>A 5-stage pipeline has a 300 ps clock. The non-pipelined version takes 1200 ps per instruction. (a) How many cycles, and how long, do 100 instructions take on the pipeline (no hazards)? (b) How long on the non-pipelined machine? (c) What is the speedup, and what does it approach as N → ∞?</p></div>
+  <textarea data-k="L2"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>Pipeline cycles = N + (k − 1) for N instructions and k stages: the first instruction takes k cycles, then one completes every cycle. Time = cycles × T<sub>clock</sub>. Speedup = T<sub>nonpipe</sub> / T<sub>pipe</sub> → T<sub>instr,nonpipe</sub> / T<sub>clock,pipe</sub> as N → ∞.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) Cycles = 100 + (5 − 1) = <b>104</b>. Time = 104 × 300 ps = 31,200 ps = <b>31.2 ns</b>.</li>
+      <li>(b) 100 × 1200 ps = 120,000 ps = <b>120 ns</b>.</li>
+      <li>(c) Speedup = 120 / 31.2 ≈ <b>3.85</b>.</li>
+      <li>As N grows, the 4 fill cycles stop mattering: speedup → 1200 / 300 = <b>4</b>. It isn't 5 because the stages aren't balanced (5 × 300 = 1500 &gt; 1200).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="L9" data-topic="pipe" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">L9</span><span class="badge core">Core</span><span class="badge">Pipelining</span><span class="badge flag">★ Ch4 p69 "Wrong register number" (circled) · p77</span></div>
+  <div class="prompt"><p>There are no hazards in this sequence:</p>
+<pre><code>I1: add $1, $2, $3
+I2: lw  $4, 8($5)
+I3: sub $6, $7, $8
+I4: sw  $9, 4($10)
+I5: or  $11, $12, $13
+I6: beq $14, $15, L</code></pre>
+  <p>(a) Which instruction is in each stage in clock cycle 6? (b) Which register is written in CC6, and by which instruction? (c) Why must the destination register number travel through ID/EX → EX/MEM → MEM/WB? What would go wrong otherwise?</p></div>
+  <textarea data-k="L9"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>Instruction i enters IF in cycle i, so in cycle c it is in stage (c − i + 1): 1 = IF, 2 = ID, 3 = EX, 4 = MEM, 5 = WB. Pipeline registers carry everything a later stage needs, including control signals and the write-register number.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) CC6: I6 → stage 1 <b>IF</b>; I5 → <b>ID</b>; I4 → <b>EX</b>; I3 → <b>MEM</b>; I2 → <b>WB</b> (I1 has finished).</li>
+      <li>(b) I2 (<code>lw</code>) is in WB, so <b>$4</b> is written with the loaded data.</li>
+      <li>(c) In CC6 the IF/ID register holds I5's bits. If the write-register input came straight from IF/ID, lw would write into a register field of <i>I5</i> ($11 or $13) instead of $4. Passing the number along with the instruction keeps it matched to the right data.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C1" data-topic="cache" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">C1</span><span class="badge core">Core</span><span class="badge">Memory</span><span class="badge flag">★ Ch5 p3–8 locality · p11–14 technologies</span></div>
+  <div class="prompt"><p><code>for (i = 0; i &lt; 100; i++) sum += A[i];</code><br>(a) Which references show temporal locality, and which show spatial locality? (b) For SRAM, DRAM and flash/disk, give the level used, the storage mechanism, whether refresh is needed, and the typical access time.</p></div>
+  <textarea data-k="C1"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Definitions</span><b>Temporal locality</b>: an item accessed recently is likely to be accessed again soon. <b>Spatial locality</b>: items near a recently accessed one are likely to be accessed soon.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) <b>sum</b> and <b>i</b> are reused every iteration → temporal. The loop's <b>instructions</b> are re-executed 100 times → temporal.</li>
+      <li><b>A[0], A[1], A[2]…</b> sit at consecutive addresses → spatial. Sequential instruction fetch is spatial too.</li>
+      <li>(b) <b>SRAM</b>: cache; built from transistors (flip-flop-like); no refresh; ~0.5–2.5 ns; most expensive per GiB.</li>
+      <li><b>DRAM</b>: main memory; charge in a capacitor with one access transistor; needs periodic refresh; ~50–70 ns.</li>
+      <li><b>Flash/disk</b>: secondary storage; non-volatile (NAND flash or magnetic); microseconds (flash) to milliseconds (disk); cheapest.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C3" data-topic="cache" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">C3</span><span class="badge core">Core</span><span class="badge">Cache</span><span class="badge flag">★ Ch5 p17–18 (your 20/4 = 5, 5 % 8 = 5 note)</span></div>
+  <div class="prompt"><p>A direct-mapped cache has 16 blocks of 8 bytes each. For byte address <b>420</b>, find the block address, cache index, tag and byte offset. Which byte addresses are loaded on a miss?</p></div>
+  <textarea data-k="C3"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formulas</span>Block address = ⌊byte address / block size⌋. Index = block address mod #blocks. Tag = ⌊block address / #blocks⌋. Offset = byte address mod block size. In bits: | tag | index (log₂ 16 = 4) | offset (log₂ 8 = 3) |.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Block address = ⌊420 / 8⌋ = <b>52</b>. Offset = 420 mod 8 = <b>4</b>.</li>
+      <li>Index = 52 mod 16 = <b>4</b>. Tag = ⌊52 / 16⌋ = <b>3</b>.</li>
+      <li>Check in binary: 420 = 1 1010 0100 → offset = last 3 bits 100 (4), index = next 4 bits 0100 (4), tag = remaining 11 (3) ✓.</li>
+      <li>The whole block is loaded: bytes 52×8 = <b>416 to 423</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C11" data-topic="cache" data-level="core" data-flag="1">
+  <div class="qhead"><span class="qid">C11</span><span class="badge core">Core</span><span class="badge">Cache</span><span class="badge flag">★ Ch5 p37–38 miss steps &amp; write policies (highlighted)</span></div>
+  <div class="prompt"><p>(a) Put the steps for handling an <b>instruction-cache miss</b> in order. (b) Define write-through and write-back, and say which one keeps memory consistent with the cache at all times.</p></div>
+  <textarea data-k="C11"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>On a miss the CPU <b>stalls</b>, the block is fetched from the next level, the cache entry is filled (data, tag, valid), and the access is redone.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Send the original PC (current PC − 4, because PC was already incremented) to memory.</li>
+      <li>Tell main memory to read, and wait for it to finish.</li>
+      <li>Write the cache entry: data from memory, upper address bits into the tag, valid bit set to 1.</li>
+      <li>Restart the instruction at IF. This time it hits.</li>
+      <li>(b) <b>Write-through</b>: every write updates both the cache and memory, so memory is always consistent but there is more traffic. <b>Write-back</b>: only the cache is written; the modified (dirty) block goes to memory when it is replaced. Faster, but more complex and temporarily inconsistent. Answer: <b>write-through</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ======================================================= APPLIED ======================================================= -->
+<div class="sec-head applied" data-sec="applied"><h2>Applied / Multi-Step Problems</h2><div class="meta">Exam-length problems that combine several rules: traces, tables, code and design changes.</div></div>
+
+<article class="q" id="P3" data-topic="perf" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">P3</span><span class="badge applied">Applied</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p40 weighted CPI (relative frequency)</span></div>
+  <div class="prompt"><p>Instruction mix: ALU 50% (CPI 1), Load 20% (CPI 5), Store 10% (CPI 3), Branch 20% (CPI 2). (a) What is the average CPI? (b) Option X cuts load CPI to 2. Option Y cuts branch CPI to 1. Which gives the larger speedup? (c) What fraction of cycles is spent on loads?</p></div>
+  <textarea data-k="P3"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>CPI = Σ (CPI<sub>i</sub> × relative frequency<sub>i</sub>). With IC and clock unchanged, speedup = CPI<sub>old</sub> / CPI<sub>new</sub>.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) CPI = 0.5×1 + 0.2×5 + 0.1×3 + 0.2×2 = 0.5 + 1.0 + 0.3 + 0.4 = <b>2.2</b>.</li>
+      <li>(b) X: replace the load term 1.0 with 0.2×2 = 0.4 → CPI = 1.6 → speedup 2.2/1.6 = <b>1.375</b>.</li>
+      <li>Y: replace the branch term 0.4 with 0.2×1 = 0.2 → CPI = 2.0 → speedup 2.2/2.0 = <b>1.10</b>.</li>
+      <li>→ <b>Option X</b> is better.</li>
+      <li>(c) Loads: 1.0 / 2.2 ≈ <b>45%</b> of all cycles. Improving where the time actually goes is "make the common case fast".</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="P4" data-topic="perf" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">P4</span><span class="badge applied">Applied</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p38–39 CPI example · Midterm Q17</span></div>
+  <div class="prompt"><p>Computer A: 4 GHz, CPI 2.4. Computer B: 2.5 GHz, CPI 1.4. They run the same program on the same ISA. Which is faster, and by how much?</p></div>
+  <textarea data-k="P4"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>CPU Time = IC × CPI × Cycle Time, and Cycle Time = 1/f. The ISA is the same, so IC is equal and cancels: compare CPI × cycle time.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Cycle times: A = 1/4 GHz = 0.25 ns; B = 1/2.5 GHz = 0.4 ns.</li>
+      <li>Time per instruction: A = 2.4 × 0.25 = <b>0.60 ns</b>·IC; B = 1.4 × 0.4 = <b>0.56 ns</b>·IC.</li>
+      <li>B takes less time → <b>B is faster</b>.</li>
+      <li>Ratio = Time<sub>A</sub> / Time<sub>B</sub> = 0.60 / 0.56 ≈ <b>1.07×</b>.</li>
+    </ol>
+    <p class="why">Lesson: a higher clock rate alone doesn't decide performance. CPI matters just as much.</p>
+  </div>
+</article>
+
+<article class="q" id="M6" data-topic="mips" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">M6</span><span class="badge applied">Applied</span><span class="badge">C → MIPS</span><span class="badge flag">★ Ch2 p21–22 Practice h = A[i−j] (handwritten)</span></div>
+  <div class="prompt"><p>Compile <code>A[i+2] = A[i] - B[j-1];</code> with i in $s3, j in $s4, base of A in $s6, base of B in $s7.</p></div>
+  <textarea data-k="M6"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>Address of X[k] = base + 4k (words are 4 bytes; <code>sll</code> by 2 multiplies by 4). A constant index shift ±c turns into a <b>byte offset</b> of ±4c in the lw/sw instruction: A[i+2] → offset 8 from &amp;A[i]; B[j−1] → offset −4 from &amp;B[j].</div>
+    <span class="steps-t">Step by step</span>
+<pre><code>sll  $t0, $s3, 2      # t0 = 4i
+add  $t0, $t0, $s6    # t0 = &amp;A[i]
+lw   $t1, 0($t0)      # t1 = A[i]
+sll  $t2, $s4, 2      # t2 = 4j
+add  $t2, $t2, $s7    # t2 = &amp;B[j]
+lw   $t3, -4($t2)     # t3 = B[j-1]   (one word back)
+sub  $t1, $t1, $t3    # t1 = A[i] - B[j-1]
+sw   $t1, 8($t0)      # A[i+2] = t1   (two words forward)</code></pre>
+    <ol class="steps"><li>Computing &amp;A[i] once lets you reach both A[i] (offset 0) and A[i+2] (offset 8) without recomputing.</li></ol>
+  </div>
+</article>
+
+<article class="q" id="M7" data-topic="mips" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">M7</span><span class="badge applied">Applied</span><span class="badge">MIPS → C</span><span class="badge flag">★ Ch2 p31 "MIPS 2 C ???" · HW 2.10</span></div>
+  <div class="prompt"><p>Translate to C. $s1 = n, $s6 = base of A, and $s0 receives the result. What does the code compute?</p>
+<pre><code>      add  $t0, $zero, $zero
+      add  $s0, $zero, $zero
+Loop: slt  $t1, $t0, $s1
+      beq  $t1, $zero, Done
+      sll  $t2, $t0, 2
+      add  $t2, $t2, $s6
+      lw   $t3, 0($t2)
+      add  $s0, $s0, $t3
+      addi $t0, $t0, 1
+      j    Loop
+Done:</code></pre></div>
+  <textarea data-k="M7"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Method</span>(1) Label each register with its meaning. (2) Recognize the patterns: <code>slt</code> + <code>beq …$zero, Exit</code> is the loop test "continue while (a &lt; b)"; <code>sll ×4</code> + <code>add base</code> + <code>lw</code> is X[k]; <code>addi …,1</code> + <code>j Loop</code> is k++.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>$t0 = 0 is a counter, call it i. $s0 = 0 is an accumulator, call it sum.</li>
+      <li><code>slt $t1,$t0,$s1</code>; <code>beq $t1,$zero,Done</code> → leave when NOT (i &lt; n), so the loop runs while i &lt; n.</li>
+      <li>The next three lines load A[i]. <code>add $s0,$s0,$t3</code> → sum += A[i].</li>
+      <li><code>addi $t0,$t0,1</code> → i++, then repeat.</li>
+    </ol>
+<pre><code>sum = 0;
+for (i = 0; i &lt; n; i++)
+    sum += A[i];</code></pre>
+    <p class="final">It sums the first n elements of A.</p>
+  </div>
+</article>
+
+<article class="q" id="M8" data-topic="mips" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">M8</span><span class="badge applied">Applied</span><span class="badge">C → MIPS</span><span class="badge flag">★ Ch2 p48–49 if/else · p52 slt + beq/bne</span></div>
+  <div class="prompt"><p>Compile with a in $s0, b in $s1, c in $s2:</p>
+<pre><code>if (a &lt; b)        c = a;
+else if (a == b)  c = 0;
+else              c = b;</code></pre></div>
+  <textarea data-k="M8"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>MIPS has no blt, so use <code>slt</code> followed by beq/bne against $zero. Branch <b>to the else-part when the condition is false</b>, and end every then-part with <code>j Exit</code> so it doesn't fall into the else-part.</div>
+    <span class="steps-t">Step by step</span>
+<pre><code>       slt  $t0, $s0, $s1       # t0 = (a &lt; b)
+       beq  $t0, $zero, Else1   # a &gt;= b → test next condition
+       add  $s2, $s0, $zero     # c = a
+       j    Exit
+Else1: bne  $s0, $s1, Else2     # a != b → final else
+       add  $s2, $zero, $zero   # c = 0
+       j    Exit
+Else2: add  $s2, $s1, $zero     # c = b
+Exit:</code></pre>
+    <ol class="steps"><li>Check: a = 2, b = 5 → slt = 1 → c = 2 ✓. a = 5, b = 5 → slt = 0 → equal → c = 0 ✓. a = 7, b = 5 → slt = 0, not equal → c = 5 ✓.</li></ol>
+  </div>
+</article>
+
+<article class="q" id="M9" data-topic="mips" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">M9</span><span class="badge applied">Applied</span><span class="badge">Encoding</span><span class="badge flag">★ Ch2 p66–69 branch/jump addressing (handwritten L1 = 99) · Midterm Q18</span></div>
+  <div class="prompt"><p>Addresses are in decimal. Find the beq offset, the bne offset, and the j field. Then encode the <code>bne</code> fully in hex.</p>
+<pre><code>80000  Loop: lw   $t0, 0($s1)
+80004        beq  $t0, $zero, End
+80008        addi $s1, $s1, 4
+80012        bne  $s1, $s2, Loop
+80016        j    Exit
+80020  End:  addi $v0, $zero, 1
+80024  Exit: ...</code></pre></div>
+  <textarea data-k="M9"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formulas</span>Branch: Target = (PC + 4) + offset × 4, so <b>offset = (Target − (PC + 4)) / 4</b>, which can be negative. Jump: field = Target / 4 (26 bits). bne opcode = 5.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>beq at 80004: PC + 4 = 80008. Offset = (80020 − 80008)/4 = 12/4 = <b>3</b>.</li>
+      <li>bne at 80012: PC + 4 = 80016. Offset = (80000 − 80016)/4 = −16/4 = <b>−4</b> (a backward branch).</li>
+      <li>j Exit: field = 80024 / 4 = <b>20006</b>.</li>
+      <li>Encode bne: op 5 = 000101, rs $s1 = 17 = 10001, rt $s2 = 18 = 10010, imm −4 = 1111 1111 1111 1100.</li>
+      <li>Concatenate: 000101 10001 10010 1111111111111100 → 0001 0110 0011 0010 1111 1111 1111 1100 → <b>0x1632FFFC</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="M10" data-topic="mips" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">M10</span><span class="badge applied">Applied</span><span class="badge">Procedures</span><span class="badge flag">★ Ch2 p57–63 procedure calling · Midterm Q10</span></div>
+  <div class="prompt"><p>A non-leaf procedure starts with $sp = 10000 and saves $ra, $s0 and $s1:</p>
+<pre><code>addi $sp, $sp, -12
+sw   $ra, 8($sp)
+sw   $s0, 4($sp)
+sw   $s1, 0($sp)</code></pre>
+  <p>(a) What is $sp after the prologue, and at what address is each register stored? (b) Write the matching epilogue. (c) Why must a <i>non-leaf</i> procedure save $ra when a leaf procedure doesn't have to?</p></div>
+  <textarea data-k="M10"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>The stack grows <b>downward</b>: push = decrease $sp, then store at $sp + offset; pop = load, then increase $sp. <code>jal</code> overwrites $ra with PC + 4. $s registers are callee-saved.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) $sp = 10000 − 12 = <b>9988</b>. $ra at 9988 + 8 = <b>9996</b>; $s0 at <b>9992</b>; $s1 at <b>9988</b>.</li>
+      <li>(b) Restore in any order, using the same offsets, then pop and return:
+<pre><code>lw   $s1, 0($sp)
+lw   $s0, 4($sp)
+lw   $ra, 8($sp)
+addi $sp, $sp, 12     # back to 10000
+jr   $ra</code></pre></li>
+      <li>(c) A non-leaf procedure runs its own <code>jal</code>, which replaces $ra with a new return address. Without saving it, the final <code>jr $ra</code> would return to the wrong place, inside the procedure itself.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="M13" data-topic="mips" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">M13</span><span class="badge applied">Applied</span><span class="badge">MIPS</span><span class="badge flag">★ Ch2 p17 Big Endian (highlighted) · p28 lb/lbu/lh</span></div>
+  <div class="prompt"><p>The word at address 200 holds 0xA1B2C3D4 (MIPS is big-endian). Give the result of each instruction in order: (a) <code>lb $t0, 201($zero)</code> (b) <code>lbu $t1, 203($zero)</code> (c) <code>lh $t2, 202($zero)</code> (d) <code>sb $t1, 200($zero)</code>. What word is at 200 now?</p></div>
+  <textarea data-k="M13"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span><b>Big-endian</b>: the most-significant byte is at the lowest address. <code>lb</code>/<code>lh</code> sign-extend; <code>lbu</code>/<code>lhu</code> zero-extend. <code>sb</code> stores only the lowest byte of the register.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Byte map: 200 = A1, 201 = B2, 202 = C3, 203 = D4.</li>
+      <li>(a) Byte 0xB2 = 1011 0010, MSB 1 → sign-extend → <b>$t0 = 0xFFFFFFB2</b>.</li>
+      <li>(b) Byte 0xD4 → zero-extend → <b>$t1 = 0x000000D4</b>.</li>
+      <li>(c) Halfword at 202 = 0xC3D4, MSB 1 → <b>$t2 = 0xFFFFC3D4</b>.</li>
+      <li>(d) Store the low byte of $t1 (0xD4) at address 200 → the word becomes <b>0xD4B2C3D4</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="A4" data-topic="arith" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">A4</span><span class="badge applied">Applied</span><span class="badge">Multiplication</span><span class="badge flag">★ Ch3 p3–5 multiply algorithm &amp; table (annotated)</span></div>
+  <div class="prompt"><p>Multiply 6 × 3 (0110 × 0011) using the first multiplication algorithm: 4-bit multiplier, 8-bit multiplicand and product. Fill in the iteration table.</p></div>
+  <textarea class="tall" data-k="A4"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Algorithm (repeat n = 4 times)</span>1. Test Multiplier bit 0: if it is 1 → Product = Product + Multiplicand (1a). 2. Shift the Multiplicand <b>left</b> 1. 3. Shift the Multiplier <b>right</b> 1. The product length is the sum of the operand lengths (8 bits).</div>
+    <span class="steps-t">Step by step</span>
+    <table class="mono">
+      <tr><th>It</th><th>Step</th><th>Multiplier</th><th>Multiplicand</th><th>Product</th></tr>
+      <tr><td>0</td><td>Initial values</td><td>0011</td><td>0000 0110</td><td>0000 0000</td></tr>
+      <tr><td rowspan="3">1</td><td>1a: bit0 = 1 ⇒ Prod += Mcand</td><td>0011</td><td>0000 0110</td><td>0000 0110</td></tr>
+      <tr><td>2: Shift Mcand left</td><td>0011</td><td>0000 1100</td><td>0000 0110</td></tr>
+      <tr><td>3: Shift Mplier right</td><td>0001</td><td>0000 1100</td><td>0000 0110</td></tr>
+      <tr><td rowspan="3">2</td><td>1a: bit0 = 1 ⇒ Prod += Mcand</td><td>0001</td><td>0000 1100</td><td>0001 0010</td></tr>
+      <tr><td>2: Shift Mcand left</td><td>0001</td><td>0001 1000</td><td>0001 0010</td></tr>
+      <tr><td>3: Shift Mplier right</td><td>0000</td><td>0001 1000</td><td>0001 0010</td></tr>
+      <tr><td rowspan="3">3</td><td>1: bit0 = 0 ⇒ no operation</td><td>0000</td><td>0001 1000</td><td>0001 0010</td></tr>
+      <tr><td>2: Shift Mcand left</td><td>0000</td><td>0011 0000</td><td>0001 0010</td></tr>
+      <tr><td>3: Shift Mplier right</td><td>0000</td><td>0011 0000</td><td>0001 0010</td></tr>
+      <tr><td rowspan="3">4</td><td>1: bit0 = 0 ⇒ no operation</td><td>0000</td><td>0011 0000</td><td>0001 0010</td></tr>
+      <tr><td>2: Shift Mcand left</td><td>0000</td><td>0110 0000</td><td>0001 0010</td></tr>
+      <tr><td>3: Shift Mplier right</td><td>0000</td><td>0110 0000</td><td>0001 0010</td></tr>
+    </table>
+    <ol class="steps"><li>The iteration 2 addition: 0000 0110 + 0000 1100 = 0001 0010.</li><li>Final product = 0001 0010₂ = 16 + 2 = <b>18</b> ✓ (6 × 3).</li></ol>
+  </div>
+</article>
+
+<article class="q" id="A5" data-topic="arith" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">A5</span><span class="badge applied">Applied</span><span class="badge">Division</span><span class="badge flag">★ Ch3 p9–12 restoring division (annotated) · Midterm Q20</span></div>
+  <div class="prompt"><p>Divide 13 by 4 (1101 ÷ 0100) with the restoring division hardware: 8-bit Divisor (starting in the left half), 8-bit Remainder (starting as the dividend), 4-bit Quotient. Show all 5 iterations.</p></div>
+  <textarea class="tall" data-k="A5"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Algorithm (n + 1 = 5 iterations)</span>1. Rem = Rem − Div. 2a. If Rem ≥ 0: shift Q left and set Q0 = 1. 2b. If Rem &lt; 0: restore (Rem = Rem + Div), shift Q left, Q0 = 0. 3. Shift Div right 1. A negative remainder is written in 8-bit two's complement (256 − |x|).</div>
+    <span class="steps-t">Step by step</span>
+    <table class="mono">
+      <tr><th>It</th><th>Step</th><th>Quotient</th><th>Divisor</th><th>Remainder</th></tr>
+      <tr><td>0</td><td>Initial</td><td>0000</td><td>0100 0000</td><td>0000 1101</td></tr>
+      <tr><td rowspan="3">1</td><td>1: 13 − 64 = −51</td><td>0000</td><td>0100 0000</td><td>1100 1101</td></tr>
+      <tr><td>2b: restore, Q0 = 0</td><td>0000</td><td>0100 0000</td><td>0000 1101</td></tr>
+      <tr><td>3: Div &gt;&gt; 1</td><td>0000</td><td>0010 0000</td><td>0000 1101</td></tr>
+      <tr><td rowspan="3">2</td><td>1: 13 − 32 = −19</td><td>0000</td><td>0010 0000</td><td>1110 1101</td></tr>
+      <tr><td>2b</td><td>0000</td><td>0010 0000</td><td>0000 1101</td></tr>
+      <tr><td>3</td><td>0000</td><td>0001 0000</td><td>0000 1101</td></tr>
+      <tr><td rowspan="3">3</td><td>1: 13 − 16 = −3</td><td>0000</td><td>0001 0000</td><td>1111 1101</td></tr>
+      <tr><td>2b</td><td>0000</td><td>0001 0000</td><td>0000 1101</td></tr>
+      <tr><td>3</td><td>0000</td><td>0000 1000</td><td>0000 1101</td></tr>
+      <tr><td rowspan="3">4</td><td>1: 13 − 8 = 5</td><td>0000</td><td>0000 1000</td><td>0000 0101</td></tr>
+      <tr><td>2a: Q0 = 1</td><td>0001</td><td>0000 1000</td><td>0000 0101</td></tr>
+      <tr><td>3</td><td>0001</td><td>0000 0100</td><td>0000 0101</td></tr>
+      <tr><td rowspan="3">5</td><td>1: 5 − 4 = 1</td><td>0001</td><td>0000 0100</td><td>0000 0001</td></tr>
+      <tr><td>2a: Q0 = 1</td><td>0011</td><td>0000 0100</td><td>0000 0001</td></tr>
+      <tr><td>3</td><td>0011</td><td>0000 0010</td><td>0000 0001</td></tr>
+    </table>
+    <ol class="steps"><li>Negative values: −51 → 256 − 51 = 205 = 1100 1101; −19 → 237 = 1110 1101; −3 → 253 = 1111 1101.</li>
+      <li>Result: <b>Q = 0011 (3), R = 0001 (1)</b>. Check: 4×3 + 1 = 13 ✓.</li></ol>
+  </div>
+</article>
+
+<article class="q" id="F2" data-topic="fp" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">F2</span><span class="badge applied">Applied</span><span class="badge">Floating Point</span><span class="badge flag">★ Ch3 p23 "Express −3.75" (handwritten)</span></div>
+  <div class="prompt"><p>Convert <b>−37.5</b> to IEEE 754 single precision. Show the binary conversion, normalization, each field and the hex result.</p></div>
+  <textarea data-k="F2"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>x = (−1)<sup>S</sup> × 1.F × 2<sup>E−127</sup>. Integer part: repeated division by 2 (or sums of powers of 2). Fractional part: repeated ×2.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Integer part 37 = 32 + 4 + 1 = 100101₂. Fraction .5 = .1₂. So 37.5 = <b>100101.1₂</b>.</li>
+      <li>Normalize: move the point 5 places left → <b>1.001011₂ × 2⁵</b>.</li>
+      <li>S = <b>1</b> (negative).</li>
+      <li>E = 5 + 127 = 132 = <b>1000 0100</b>.</li>
+      <li>F = 001011 followed by zeros → <b>0010 1100 0000 0000 0000 000</b>.</li>
+      <li>Bits: 1 10000100 00101100000000000000000 → nibbles 1100 0010 0001 0110 0000 … → <b>0xC2160000</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="F4" data-topic="fp" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">F4</span><span class="badge applied">Applied</span><span class="badge">Floating Point</span><span class="badge flag">★ Ch3 p18–20 double precision (bias 1023 circled)</span></div>
+  <div class="prompt"><p>Write <b>−0.625</b> in IEEE 754 <b>double</b> precision: the sign, the 11-bit exponent, the start of the 52-bit fraction, and the 64-bit hex.</p></div>
+  <textarea data-k="F4"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>Double: 1 sign bit | 11-bit exponent (bias <b>1023</b>) | 52-bit fraction. x = (−1)<sup>S</sup> × 1.F × 2<sup>E−1023</sup>.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>0.625 = 0.5 + 0.125 = <b>0.101₂</b>.</li>
+      <li>Normalize: 1.01₂ × 2⁻¹.</li>
+      <li>S = 1. E = −1 + 1023 = 1022 = <b>011 1111 1110</b>.</li>
+      <li>F = 0100 0000 … (52 bits).</li>
+      <li>Bits: 1 01111111110 0100 000… → 1011 1111 1110 0100 0000 … → <b>0xBFE4000000000000</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="F5" data-topic="fp" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">F5</span><span class="badge applied">Applied</span><span class="badge">Floating Point</span><span class="badge flag">★ Ch3 p26–27 FP addition steps (handwritten)</span></div>
+  <div class="prompt"><p>Add 0.5 + 0.4375 in binary using 4 bits of precision. Show the 4 FP-addition steps.</p></div>
+  <textarea data-k="F5"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">FP addition algorithm</span>1. <b>Align</b> binary points: shift the number with the <i>smaller</i> exponent right until the exponents match. 2. <b>Add</b> the significands. 3. <b>Normalize</b> and check for over/underflow. 4. <b>Round</b>, and renormalize if needed.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Convert: 0.5 = 0.1₂ = <b>1.000₂ × 2⁻¹</b>. 0.4375 = 0.0111₂ = <b>1.110₂ × 2⁻²</b>.</li>
+      <li>Align: the smaller exponent is −2, so shift its significand right 1 → 0.111₂ × 2⁻¹.</li>
+      <li>Add: 1.000 + 0.111 = <b>1.111₂ × 2⁻¹</b>.</li>
+      <li>Normalize: already 1.xxx, and the exponent −1 is in range → no change.</li>
+      <li>Round: 1.111 fits in 4 bits → no rounding. Value = 1.875 × 0.5 = <b>0.9375</b> ✓ (0.5 + 0.4375).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="D3" data-topic="dp" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">D3</span><span class="badge applied">Applied</span><span class="badge">Datapath analysis</span><span class="badge flag">★ Ch4 p30–38 control signals (color-coded table)</span></div>
+  <div class="prompt"><p>A manufacturing fault makes one control signal <b>stuck</b> at a constant value. For each fault, which of R-type, lw, sw, beq still work correctly? Explain.<br>(a) RegDst stuck at 0 (b) ALUSrc stuck at 0 (c) MemtoReg stuck at 1 (d) RegWrite stuck at 0</p></div>
+  <textarea data-k="D3"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>An instruction works if the stuck value <b>equals the value it needs</b>, or the signal is <b>don't-care (X)</b> for it. Required values (R, lw, sw, beq): RegDst 1/0/X/X; ALUSrc 0/1/1/0; MemtoReg 0/1/X/X; RegWrite 1/1/0/0.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) RegDst = 0 always picks rt. R-type needs rd (1), so it <b>fails</b>: the result goes into rt. lw needs 0 → OK. sw and beq are X → OK.</li>
+      <li>(b) ALUSrc = 0 always picks register data 2. lw and sw need the immediate (1), so they <b>fail</b> with a wrong address. R-type and beq need 0 → OK.</li>
+      <li>(c) MemtoReg = 1 always writes memory data. R-type needs the ALU result (0), so it <b>fails</b>. lw OK. sw and beq are X → OK.</li>
+      <li>(d) RegWrite = 0: nothing can write a register, so R-type and lw <b>fail</b>. sw and beq need 0 → OK.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="D5" data-topic="dp" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">D5</span><span class="badge applied">Applied</span><span class="badge">Datapath design</span><span class="badge flag">★ Ch4 p100 Ex 4.2 "add a new instruction" (starred) · Ch2 p59 jr</span></div>
+  <div class="prompt"><p>Add <code>jr $rs</code> (PC ← Reg[rs]) to the single-cycle datapath with jumps. (a) Which existing blocks does it use? (b) Which new blocks? (c) Which new control signal? (d) What are the control values? (e) There is a subtlety: <code>jr</code> is R-format (opcode 0, funct 8). Why does that matter for the main control unit?</p></div>
+  <textarea data-k="D5"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Design method</span>(1) Write the register transfer (PC ← Reg[rs]). (2) Find a datapath path from the source to the destination. (3) If no path exists, add a mux or functional unit plus a control signal to select it. (4) Set every other signal so that no state is changed (RegWrite = 0, MemWrite = 0).</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) Instruction memory, and register file read port 1 (rs → Read data 1).</li>
+      <li>(b) There is no path from Read data 1 to the PC. Add a <b>2:1 mux</b> in front of the PC, after the jump mux, choosing Read data 1.</li>
+      <li>(c) A new signal <b>JumpReg</b> = 1 selects Read data 1 as the next PC.</li>
+      <li>(d) JumpReg = 1, RegWrite = 0, MemRead = 0, MemWrite = 0, Branch = 0, Jump = 0 (or X, overridden). RegDst, ALUSrc, MemtoReg, ALUOp = X.</li>
+      <li>(e) The main control sees only opcode 0 = R-type, so it would assert RegWrite = 1 and corrupt rd. JumpReg must be decoded from <b>funct = 001000</b>, and that decode must also force RegWrite to 0.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="D6" data-topic="dp" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">D6</span><span class="badge applied">Applied</span><span class="badge">Datapath design</span><span class="badge flag">★ Ch4 p21–22 branch · p36 "BEQ/BNE" practice-3</span></div>
+  <div class="prompt"><p>The single-cycle datapath only supports <code>beq</code> (PCSrc = Branch AND Zero). Add <code>bne</code>. (a) What logic change is needed? (b) What is the new PCSrc equation? (c) What are the control values for bne?</p></div>
+  <textarea data-k="D6"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>beq/bne compute rs − rt in the ALU. Zero = 1 means they are equal. Take the branch if (beq AND equal) OR (bne AND not equal).</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) Add a control signal <b>BranchNE</b>, an inverter on Zero, an AND gate, and an OR gate. No new datapath units: the target adder and ALU are reused.</li>
+      <li>(b) <b>PCSrc = (Branch · Zero) + (BranchNE · ¬Zero)</b>.</li>
+      <li>(c) bne: RegDst X, ALUSrc 0 (compare two registers), MemtoReg X, RegWrite 0, MemRead 0, MemWrite 0, Branch 0, <b>BranchNE 1</b>, ALUOp 01 (subtract).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="L3" data-topic="pipe" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">L3</span><span class="badge applied">Applied</span><span class="badge">Pipelining</span><span class="badge flag">★ Ch4 p89 "stalls reduce performance" · p45–47</span></div>
+  <div class="prompt"><p>A 5-stage pipeline (200 ps clock) has full forwarding. 20% of instructions are loads, and half of them are immediately followed by an instruction that uses the loaded value. 15% are branches with a 1-cycle penalty when taken (predict not-taken), and 40% of branches are taken. (a) What is the effective CPI? (b) What is the average time per instruction? (c) What is the speedup over a single-cycle design with an 800 ps clock?</p></div>
+  <textarea data-k="L3"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>CPI<sub>pipe</sub> = 1 (ideal) + Σ (frequency of event × penalty cycles). Time/instr = CPI × T<sub>clock</sub>. Speedup = Time<sub>single</sub> / Time<sub>pipe</sub>, and the single-cycle CPI = 1.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Load-use stalls: 0.20 × 0.5 × 1 = 0.10 cycles/instr. A load-use always costs 1 stall even with forwarding.</li>
+      <li>Branch stalls: 0.15 × 0.40 × 1 = 0.06 cycles/instr. Only taken branches are mispredicted.</li>
+      <li>(a) CPI = 1 + 0.10 + 0.06 = <b>1.16</b>.</li>
+      <li>(b) 1.16 × 200 ps = <b>232 ps</b>.</li>
+      <li>(c) 800 / 232 ≈ <b>3.45×</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="L5" data-topic="pipe" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">L5</span><span class="badge applied">Applied</span><span class="badge">Hazard detection</span><span class="badge flag">★ Ch4 p84–88 hazard detection unit (highlighted)</span></div>
+  <div class="prompt"><p>Write the load-use hazard detection condition. Then decide for each pair whether the hazard unit stalls:<br>(a) <code>lw $2,20($1)</code> → <code>and $4,$2,$5</code><br>(b) <code>lw $2,20($1)</code> → <code>add $4,$3,$2</code><br>(c) <code>lw $2,20($1)</code> → <code>or $8,$3,$6</code><br>(d) <code>add $2,$3,$4</code> → <code>sub $5,$2,$6</code><br>Also: how does the unit actually insert the stall?</p></div>
+  <textarea data-k="L5"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Condition (checked in ID)</span>if (ID/EX.MemRead and ((ID/EX.RegisterRt = IF/ID.RegisterRs) or (ID/EX.RegisterRt = IF/ID.RegisterRt))) → stall. In words: the instruction in EX is a load, and its destination (rt) is a source of the instruction in ID.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) MemRead = 1 (lw), and lw.rt = $2 = and.rs → <b>stall</b>.</li>
+      <li>(b) lw.rt = $2 = add.rt → <b>stall</b>. Both source fields are checked.</li>
+      <li>(c) $2 is neither $3 nor $6 → <b>no stall</b>.</li>
+      <li>(d) The first instruction isn't a load (MemRead = 0) → <b>no stall</b>. Forwarding EX/MEM → EX handles it.</li>
+      <li>How: force the ID/EX control values to 0 (the EX, MEM and WB stages do a nop, i.e. a bubble), and block the PC and IF/ID from updating, so the using instruction is decoded again and the next one fetched again. After 1 cycle, MEM/WB → EX forwarding supplies the value.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="L7" data-topic="pipe" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">L7</span><span class="badge applied">Applied</span><span class="badge">Control hazards</span><span class="badge flag">★ Ch4 p57–60 · p90 "branch outcome in MEM"</span></div>
+  <div class="prompt"><p>25% of instructions are branches and 70% of them are taken. The processor predicts not-taken. Find the CPI if the branch is resolved (a) in MEM, where a mispredict flushes 3 instructions, and (b) in ID, where it costs 1 cycle. (c) What is the speedup of (b) over (a)? (d) What would the CPI be in case (b) if the processor stalled 1 cycle on every branch instead of predicting?</p></div>
+  <textarea data-k="L7"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>CPI = 1 + (branch frequency × mispredict rate × penalty). With predict-not-taken, mispredict rate = fraction taken. When always stalling, every branch pays the penalty.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Mispredicted branches per instruction = 0.25 × 0.70 = 0.175.</li>
+      <li>(a) CPI = 1 + 0.175 × 3 = <b>1.525</b>.</li>
+      <li>(b) CPI = 1 + 0.175 × 1 = <b>1.175</b>.</li>
+      <li>(c) Speedup = 1.525 / 1.175 ≈ <b>1.30×</b>. This is why the slides add hardware to resolve branches in ID.</li>
+      <li>(d) Always stall: 1 + 0.25 × 1 = <b>1.25</b>, which is worse than predicting (1.175).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C4" data-topic="cache" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">C4</span><span class="badge applied">Applied</span><span class="badge">Cache trace</span><span class="badge flag">★ Ch5 p31–32 2-word blocks (handwritten) · p30 ping-pong</span></div>
+  <div class="prompt"><p>A cache has <b>4 blocks, 2 words per block</b>. Word address sequence: <b>3, 11, 4, 2, 12, 5, 10, 3</b>. (a) Trace it as direct-mapped and count the hits. (b) Trace it again as 2-way set-associative (2 sets, LRU). Explain the difference.</p></div>
+  <textarea class="tall" data-k="C4"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formulas</span>Block address = ⌊word address / words-per-block⌋. Direct-mapped index = block mod 4. Set-associative set = block mod #sets (2). A miss loads the whole block (both words). LRU evicts the least recently used block in the set.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps"><li>Block addresses: 3→1, 11→5, 4→2, 2→1, 12→6, 5→2, 10→5, 3→1.</li></ol>
+    <table class="mono"><tr><th>Word</th><th>Block</th><th>DM idx</th><th>DM result</th><th>2-way set</th><th>2-way result (set contents, LRU first)</th></tr>
+      <tr><td>3</td><td>1</td><td>1</td><td>Miss (load M[2],M[3])</td><td>1</td><td>Miss → {1}</td></tr>
+      <tr><td>11</td><td>5</td><td>1</td><td>Miss (evicts blk 1)</td><td>1</td><td>Miss → {1,5}</td></tr>
+      <tr><td>4</td><td>2</td><td>2</td><td>Miss</td><td>0</td><td>Miss → {2}</td></tr>
+      <tr><td>2</td><td>1</td><td>1</td><td>Miss (evicts 5)</td><td>1</td><td>Hit → {5,1}</td></tr>
+      <tr><td>12</td><td>6</td><td>2</td><td>Miss (evicts 2)</td><td>0</td><td>Miss → {2,6}</td></tr>
+      <tr><td>5</td><td>2</td><td>2</td><td>Miss (evicts 6)</td><td>0</td><td>Hit → {6,2}</td></tr>
+      <tr><td>10</td><td>5</td><td>1</td><td>Miss (evicts 1)</td><td>1</td><td>Hit → {1,5}</td></tr>
+      <tr><td>3</td><td>1</td><td>1</td><td>Miss (evicts 5)</td><td>1</td><td>Hit → {5,1}</td></tr></table>
+    <ol class="steps">
+      <li>(a) Direct-mapped: <b>0 hits, 8 misses</b>. Blocks 1 and 5 keep evicting each other in index 1, and blocks 2 and 6 in index 2 (the ping-pong effect).</li>
+      <li>(b) 2-way: <b>4 hits, 4 misses</b>. Each set holds both conflicting blocks, so the conflict misses disappear. The 4 remaining misses are compulsory (first touch of blocks 1, 5, 2, 6).</li>
+      <li>Note that word 2 hits in (b) even though it was never accessed before: word 3's miss brought in the whole block {2, 3}. That's spatial locality.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C5" data-topic="cache" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">C5</span><span class="badge applied">Applied</span><span class="badge">AMAT</span><span class="badge flag">★ Ch5 p39 AMAT · p54 multilevel caches (highlighted)</span></div>
+  <div class="prompt"><p>L1: hit time 1 cycle, miss rate 5%. L2: hit time 10 cycles, local miss rate 20%. Main memory: 100 cycles. (a) What is the AMAT with both levels? (b) What is the AMAT without L2, where L1 misses go straight to memory? (c) How much does L2 help?</p></div>
+  <textarea data-k="C5"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>AMAT = Hit time + Miss rate × Miss penalty. With two levels, the L1 miss penalty is itself an AMAT: Penalty<sub>L1</sub> = Hit<sub>L2</sub> + MissRate<sub>L2</sub> × Penalty<sub>Mem</sub>.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>L1 miss penalty = 10 + 0.20 × 100 = 10 + 20 = 30 cycles.</li>
+      <li>(a) AMAT = 1 + 0.05 × 30 = 1 + 1.5 = <b>2.5 cycles</b>.</li>
+      <li>(b) Without L2: AMAT = 1 + 0.05 × 100 = <b>6 cycles</b>.</li>
+      <li>(c) 6 / 2.5 = <b>2.4×</b> faster average access. L2 "services misses from the primary cache".</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C6" data-topic="cache" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">C6</span><span class="badge applied">Applied</span><span class="badge">Cache &amp; CPI</span><span class="badge flag">★ Ch5 p36–37 "stall the CPU on a miss"</span></div>
+  <div class="prompt"><p>Base CPI (perfect cache) = 1.5. I-cache miss rate 2%, D-cache miss rate 6%, and 30% of instructions are loads/stores. Miss penalty = 80 cycles. (a) What is the real CPI? (b) How much faster would a perfect cache be?</p></div>
+  <textarea data-k="C6"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>Memory-stall cycles per instruction = (I-miss rate × penalty) + (loads/stores per instr × D-miss rate × penalty). Every instruction is fetched, so the I-cache term has frequency 1. CPI<sub>real</sub> = CPI<sub>base</sub> + stall cycles.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>I-cache stalls = 1 × 0.02 × 80 = 1.6 cycles/instr.</li>
+      <li>D-cache stalls = 0.30 × 0.06 × 80 = 1.44 cycles/instr.</li>
+      <li>(a) CPI = 1.5 + 1.6 + 1.44 = <b>4.54</b>.</li>
+      <li>(b) Same IC and clock → speedup = 4.54 / 1.5 ≈ <b>3.03×</b>. Memory stalls dominate.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C7" data-topic="cache" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">C7</span><span class="badge applied">Applied</span><span class="badge">Cache trace</span><span class="badge flag">★ Ch5 p49–50 fully associative · p56 sources of misses (highlighted)</span></div>
+  <div class="prompt"><p>A <b>fully associative</b> cache has 4 one-word blocks and uses LRU, starting empty. Block sequence: <b>2, 3, 7, 2, 9, 3, 11, 7</b>. Trace it, count hits and misses, and classify each miss as compulsory, capacity or conflict.</p></div>
+  <textarea data-k="C7"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>Fully associative: a block can go anywhere, so all tags are searched. LRU evicts the block unused for the longest. <b>Compulsory</b>: first access to a block. <b>Capacity</b>: the cache is too small, even when fully associative. <b>Conflict</b>: competition within a set, which <i>can't happen</i> in a fully associative cache.</div>
+    <span class="steps-t">Step by step (contents listed LRU → MRU)</span>
+    <ol class="steps">
+      <li>2: miss (compulsory) → [2]</li>
+      <li>3: miss (compulsory) → [2, 3]</li>
+      <li>7: miss (compulsory) → [2, 3, 7]</li>
+      <li>2: <b>hit</b> → [3, 7, 2]</li>
+      <li>9: miss (compulsory) → [3, 7, 2, 9], now full</li>
+      <li>3: <b>hit</b> → [7, 2, 9, 3]</li>
+      <li>11: miss (compulsory), evict LRU <b>7</b> → [2, 9, 3, 11]</li>
+      <li>7: miss, evict LRU <b>2</b> → [9, 3, 11, 7]. Block 7 was used before but pushed out because the cache was full → <b>capacity</b>.</li>
+    </ol>
+    <p class="final">2 hits, 6 misses: 5 compulsory + 1 capacity + 0 conflict.</p>
+  </div>
+</article>
+
+<article class="q" id="C8" data-topic="cache" data-level="applied" data-flag="1">
+  <div class="qhead"><span class="qid">C8</span><span class="badge applied">Applied</span><span class="badge">Replacement policy</span><span class="badge flag">★ Ch5 p59–60 Problem-1 (asks LRU and MRU)</span></div>
+  <div class="prompt"><p>A 2-way set-associative cache has 4 one-word blocks (2 sets), starting empty. Block sequence: <b>0, 2, 4, 0, 2, 6</b>. Complete the hit/miss/evicted table using (a) LRU and (b) MRU (evict the <i>most</i> recently used block).</p></div>
+  <textarea class="tall" data-k="C8"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>Set = block mod 2. LRU evicts the block used <b>least</b> recently. MRU evicts the block used <b>most</b> recently. A non-valid slot is always filled first.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps"><li>0, 2, 4 and 6 are all even → <b>every access maps to set 0</b>, which holds only 2 blocks. Set 1 stays empty.</li></ol>
+    <table class="mono"><tr><th>Block</th><th>LRU: result / evicted / set 0</th><th>MRU: result / evicted / set 0</th></tr>
+      <tr><td>0</td><td>Miss / – / {0}</td><td>Miss / – / {0}</td></tr>
+      <tr><td>2</td><td>Miss / – / {0,2}</td><td>Miss / – / {0,2} (MRU = 2)</td></tr>
+      <tr><td>4</td><td>Miss / 0 / {2,4}</td><td>Miss / 2 / {0,4} (MRU = 4)</td></tr>
+      <tr><td>0</td><td>Miss / 2 / {4,0}</td><td><b>Hit</b> / – / {0,4} (MRU = 0)</td></tr>
+      <tr><td>2</td><td>Miss / 4 / {0,2}</td><td>Miss / 0 / {4,2} (MRU = 2)</td></tr>
+      <tr><td>6</td><td>Miss / 0 / {2,6}</td><td>Miss / 2 / {4,6}</td></tr></table>
+    <p class="final">LRU: 6 misses, 0 hits. MRU: 5 misses, 1 hit.</p>
+    <p class="why">LRU isn't always best. With a cyclic pattern larger than the set, it evicts exactly the block that comes back next.</p>
+  </div>
+</article>
+
+<!-- ======================================================= CHALLENGE ======================================================= -->
+<div class="sec-head challenge" data-sec="challenge"><h2>Challenge Problems</h2><div class="meta">Harder or unfamiliar setups that test whether you understand the method, not just the template.</div></div>
+
+<article class="q" id="P5" data-topic="perf" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">P5</span><span class="badge challenge">Challenge</span><span class="badge">Performance</span><span class="badge flag">★ Ch1 p34 "trade off clock rate against cycle count"</span></div>
+  <div class="prompt"><p>A 2 GHz machine runs a program of 10⁹ instructions: ALU 60% (CPI 1), Load 25% (CPI 2), Branch 15% (CPI 3). A redesign raises the clock to 2.5 GHz, but load CPI rises to 4. Is the redesign worth it? Quantify.</p></div>
+  <textarea data-k="P5"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formula</span>CPU time = IC × CPI / clock rate, with CPI = Σ CPI<sub>i</sub> × f<sub>i</sub>. Compare the times, not the clock rates.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Old CPI = 0.6×1 + 0.25×2 + 0.15×3 = 0.6 + 0.5 + 0.45 = 1.55.</li>
+      <li>Old time = 10⁹ × 1.55 / (2×10⁹) = <b>0.775 s</b>.</li>
+      <li>New CPI = 0.6×1 + 0.25×4 + 0.15×3 = 0.6 + 1.0 + 0.45 = 2.05.</li>
+      <li>New time = 10⁹ × 2.05 / (2.5×10⁹) = <b>0.82 s</b>.</li>
+      <li>0.82 / 0.775 ≈ 1.058 → the "faster" machine is about <b>5.8% slower</b>. Not worth it: the 25% faster clock is outweighed by a 32% higher CPI (2.05/1.55).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="M11" data-topic="mips" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">M11</span><span class="badge challenge">Challenge</span><span class="badge">Procedures</span><span class="badge flag">★ Ch2 p57–63 procedures · p60 jal/jr trace (handwritten)</span></div>
+  <div class="prompt"><p>A function <code>sq(x)</code> returns x·x in $v0 (argument in $a0) and may change any $t or $a register. Write MIPS for:</p>
+<pre><code>int sumsq(int a, int b) { return sq(a) + sq(b); }</code></pre>
+  <p>Say what must be saved, and why.</p></div>
+  <textarea class="tall" data-k="M11"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>(1) A non-leaf procedure must save <b>$ra</b>, because every jal overwrites it. (2) Any value needed <i>after</i> a call must be kept in a callee-saved $s register, which you save and restore, or saved on the stack. $a and $t registers may be destroyed by the callee. (3) Arguments go in $a0–$a3 and the result in $v0.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Values that must survive a call: b (needed for the second call; $a1 may be clobbered), sq(a) (needed after the second call), and $ra. Keep b in $s1 and sq(a) in $s0, so save $ra, $s0, $s1 → 12 bytes.</li>
+    </ol>
+<pre><code>sumsq: addi $sp, $sp, -12
+       sw   $ra, 8($sp)
+       sw   $s0, 4($sp)
+       sw   $s1, 0($sp)
+       add  $s1, $a1, $zero    # keep b safe across the call
+       jal  sq                 # $a0 already = a → $v0 = a*a
+       add  $s0, $v0, $zero    # keep sq(a)
+       add  $a0, $s1, $zero    # argument = b
+       jal  sq                 # $v0 = b*b
+       add  $v0, $s0, $v0      # result = a*a + b*b
+       lw   $s1, 0($sp)
+       lw   $s0, 4($sp)
+       lw   $ra, 8($sp)
+       addi $sp, $sp, 12
+       jr   $ra</code></pre>
+    <ol class="steps"><li>Common bug: forgetting to restore $ra. The final <code>jr $ra</code> would then jump back to the instruction after the second <code>jal</code>, causing an infinite loop.</li></ol>
+  </div>
+</article>
+
+<article class="q" id="M14" data-topic="mips" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">M14</span><span class="badge challenge">Challenge</span><span class="badge">Addressing</span><span class="badge flag">★ Ch2 p66–68 "addresses are 32 bits, how do we handle this?"</span></div>
+  <div class="prompt"><p>(a) What is the farthest forward and backward (in bytes, relative to PC+4) that a <code>beq</code> can reach? (b) What region can <code>j</code> reach? (c) If <code>beq $s0,$s1,Far</code> targets an address out of range, how does the assembler rewrite it?</p></div>
+  <textarea data-k="M14"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>The beq offset is a 16-bit signed <b>word</b> count, from −2¹⁵ to 2¹⁵−1, multiplied by 4 and added to PC+4. The j target = PC+4[31:28] ∥ address26 ∥ 00, so the upper 4 bits can't change.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) Forward: (2¹⁵ − 1) × 4 = 32767 × 4 = <b>+131,068 bytes</b>. Backward: −2¹⁵ × 4 = <b>−131,072 bytes</b>. That's about ±128 KiB around PC+4.</li>
+      <li>(b) 26 bits × 4 → 2²⁸ bytes = <b>256 MiB</b>: anywhere inside the 256 MiB block selected by the top 4 bits of PC+4.</li>
+      <li>(c) Invert the condition and branch over an unconditional jump:
+<pre><code>      bne $s0, $s1, Skip
+      j   Far
+Skip: ...</code></pre></li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="A2" data-topic="arith" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">A2</span><span class="badge challenge">Challenge</span><span class="badge">ALU design</span><span class="badge flag">★ B.5 p8–12 SLT via Set/Less · overflow detection</span></div>
+  <div class="prompt"><p>A 4-bit ALU implements <code>slt</code> by computing a − b and sending the MSB of the sum (Set) to the Less input of bit 0. (a) For a = 0101, b = 0111, what does it output? Is that correct? (b) For a = 0110 (6), b = 1101 (−3), what does it output? Is that correct? (c) Fix the Set logic.</p></div>
+  <textarea data-k="A2"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>a − b = a + b̄ + 1 (Binvert = 1, CarryIn = 1). a &lt; b ⇔ (a − b) &lt; 0, but only if the subtraction <b>didn't overflow</b>. Overflow on subtraction: pos − neg = neg, or neg − pos = pos. Correct: Less = sign ⊕ overflow.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) b̄ = 1000. 0101 + 1000 + 1 = 1110. Sign = 1, no overflow (pos − pos can't overflow) → result 0001 → "5 &lt; 7" ✓ <b>correct</b>.</li>
+      <li>(b) b̄ = 0010. 0110 + 0010 + 1 = 1001. Sign = 1 → output 0001, meaning "6 &lt; −3" ✗ <b>wrong</b>.</li>
+      <li>Why: 6 − (−3) = 9, which doesn't fit in 4-bit signed (max 7). pos − neg gave neg → overflow, so the sign bit is flipped.</li>
+      <li>(c) Set = MSB<sub>sum</sub> XOR Overflow. In (b): 1 XOR 1 = 0 → "not less" ✓. In (a): 1 XOR 0 = 1 ✓.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="A8" data-topic="arith" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">A8</span><span class="badge challenge">Challenge</span><span class="badge">Division</span><span class="badge flag">★ Ch3 p9 "Signed division: adjust sign" (highlighted)</span></div>
+  <div class="prompt"><p>Using the "divide absolute values, then fix the signs" rule, find the quotient and remainder of (a) −7 ÷ 2 and (b) 7 ÷ −2. After <code>div</code>, which register holds each one?</p></div>
+  <textarea data-k="A8"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>Divide |dividend| by |divisor|. Quotient is <b>negative if the signs differ</b>. Remainder takes the <b>sign of the dividend</b>. Check: Dividend = Divisor × Quotient + Remainder. MIPS: LO = quotient, HI = remainder.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Absolute values: 7 ÷ 2 = 3, remainder 1.</li>
+      <li>(a) −7 ÷ 2: signs differ → Q = <b>−3</b>. The dividend is negative → R = <b>−1</b>. Check: 2 × (−3) + (−1) = −7 ✓.</li>
+      <li>(b) 7 ÷ −2: signs differ → Q = <b>−3</b>. The dividend is positive → R = <b>+1</b>. Check: (−2)(−3) + 1 = 7 ✓.</li>
+      <li>After <code>div</code>: <b>LO = quotient</b>, <b>HI = remainder</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="F7" data-topic="fp" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">F7</span><span class="badge challenge">Challenge</span><span class="badge">Floating Point</span><span class="badge flag">★ Ch3 p27 binary FP addition (step 3 normalize)</span></div>
+  <div class="prompt"><p>Compute 1.010₂ × 2³ + (−1.001₂ × 2²) with 4-bit significands. Keep the shifted-out bit (a guard bit) during alignment. Show where normalization moves the exponent, and check the decimal value.</p></div>
+  <textarea data-k="F7"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Algorithm</span>1. Align: shift the smaller-exponent significand right. 2. Add (here effectively subtract). 3. Normalize: shift left (decrementing the exponent) until the form is 1.xxx, and check for underflow. 4. Round to 4 bits.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Exponents are 3 and 2 → shift the second right by 1: −1.001 × 2² = <b>−0.1001 × 2³</b> (the guard bit keeps the final 1).</li>
+      <li>Subtract: 1.0100 − 0.1001 = <b>0.1011</b> × 2³.</li>
+      <li>Normalize: the leading 1 is one place right of the point → shift left 1, exponent 3 → 2: <b>1.011 × 2²</b>. 2 is in range, so there is no underflow.</li>
+      <li>Round: 1.011 already has 4 bits → done.</li>
+      <li>Check: 1.010₂×8 = 10; 1.001₂×4 = 4.5; 10 − 4.5 = 5.5. And 1.011₂ × 4 = 1.375 × 4 = <b>5.5</b> ✓.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="D4" data-topic="dp" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">D4</span><span class="badge challenge">Challenge</span><span class="badge">ALU control</span><span class="badge flag">★ Ch4 p26–27 &amp; p33 ALU control (handwritten codes)</span></div>
+  <div class="prompt"><p>The ALU control block uses these equations (F = funct bits F3…F0):<br>
+  Operation2 = ALUOp0 + (ALUOp1 · F1)<br>Operation1 = ¬ALUOp1 + ¬F2<br>Operation0 = ALUOp1 · (F3 + F0)<br>(Operation3 = 0.) Check that they give the right 4-bit code for lw/sw, beq, add, sub, and, or and slt.</p></div>
+  <textarea class="tall" data-k="D4"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Target table</span>ALUOp 00 → 0010 (add). 01 → 0110 (sub). 10 + funct: add 100000 → 0010, sub 100010 → 0110, and 100100 → 0000, or 100101 → 0001, slt 101010 → 0111. Only F3–F0 matter.</div>
+    <span class="steps-t">Step by step (evaluate Op2 Op1 Op0)</span>
+    <ol class="steps">
+      <li><b>lw/sw</b> (ALUOp1 = 0, ALUOp0 = 0): Op2 = 0 + 0 = 0; Op1 = ¬0 = 1; Op0 = 0 → <b>0010</b> ✓.</li>
+      <li><b>beq</b> (01): Op2 = 1; Op1 = ¬0 = 1; Op0 = 0 → <b>0110</b> ✓.</li>
+      <li>For R-type ALUOp = 10, so Op2 = F1, Op1 = ¬F2, Op0 = F3 + F0.</li>
+      <li><b>add</b> F = 0000: Op2 0, Op1 1, Op0 0 → <b>0010</b> ✓.</li>
+      <li><b>sub</b> F = 0010: Op2 1, Op1 1, Op0 0 → <b>0110</b> ✓.</li>
+      <li><b>and</b> F = 0100: Op2 0, Op1 0, Op0 0 → <b>0000</b> ✓.</li>
+      <li><b>or</b> F = 0101: Op2 0, Op1 0, Op0 1 → <b>0001</b> ✓.</li>
+      <li><b>slt</b> F = 1010: Op2 1, Op1 1, Op0 1 → <b>0111</b> ✓.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="D7" data-topic="dp" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">D7</span><span class="badge challenge">Challenge</span><span class="badge">Datapath design</span><span class="badge flag">★ B.5 p2 "zero extend: andi, ori" (underlined) · Ch4 p96 LUI design</span></div>
+  <div class="prompt"><p>Someone tries to run <code>ori $t0, $t1, 0x8000</code> on the standard single-cycle datapath, using the same signals as addi but with the ALU set to OR. (a) With $t1 = 0x00000001, what result does it produce, and what should it be? (b) Which datapath change fixes it? (c) Which control changes are needed? Give the full control values for ori.</p></div>
+  <textarea data-k="D7"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>Arithmetic immediates (addi, slti, lw/sw offsets) are <b>sign-extended</b>. Logical immediates (andi, ori, xori) are <b>zero-extended</b>. The standard datapath only has a sign-extend unit. ALUOp has no "OR" code for I-type (00 = add).</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) 0x8000 has bit 15 = 1, so sign-extension gives 0xFFFF8000. 0x00000001 OR 0xFFFF8000 = <b>0xFFFF8001</b> (wrong). The correct value is 0x00000001 OR 0x00008000 = <b>0x00008001</b>.</li>
+      <li>(b) Add a <b>zero-extend</b> unit and a 2:1 mux, or make the extender controllable with an <b>ExtOp</b> signal (1 = sign, 0 = zero).</li>
+      <li>(c) ALUOp needs a new code for OR, e.g. ALUOp = 11, and the ALU control must map 11 → 0001.</li>
+      <li>ori signals: RegDst 0, ALUSrc 1, MemtoReg 0, RegWrite 1, MemRead 0, MemWrite 0, Branch 0, <b>ExtOp 0</b>, <b>ALUOp 11</b> (→ ALU control 0001).</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="D8" data-topic="dp" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">D8</span><span class="badge challenge">Challenge</span><span class="badge">Critical path</span><span class="badge flag">★ Ch4 p41 "longest delay determines clock period" · Ex 4.4</span></div>
+  <div class="prompt"><p>Latencies (ps): I-Mem 200, Regs 100, Mux 30, ALU 120, D-Mem 250, Sign-ext 20, Shift-left-2 10, Adder 70. (a) Find the latency of lw, sw, R-type, beq and j. (b) What is the single-cycle clock? (c) With the mix lw 25%, sw 10%, R 45%, beq 15%, j 5%, how much faster would an ideal variable-length clock be?</p></div>
+  <textarea class="tall" data-k="D8"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rule</span>Latency = sum of the blocks along the <b>longest path</b> the instruction uses. Parallel paths take the max: sign-extend runs alongside the register read, and the PC+4 adder alongside I-Mem. Single-cycle clock = max over all instructions. Average variable time = Σ f<sub>i</sub> × latency<sub>i</sub>.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>lw: I-Mem 200 + Regs 100 + Mux 30 + ALU 120 + D-Mem 250 + Mux 30 = <b>730</b>.</li>
+      <li>sw: 200 + 100 + 30 + 120 + 250 = <b>700</b> (no write-back mux).</li>
+      <li>R-type: 200 + 100 + 30 + 120 + 30 = <b>480</b>.</li>
+      <li>beq: condition path 200 + 100 + 30 + 120 + 30 (PCSrc mux) = 480; target path 200 + 20 + 10 + 70 + 30 = 330 → <b>480</b>.</li>
+      <li>j: 200 + 10 (shift) + 30 (jump mux) = <b>240</b>.</li>
+      <li>(b) Clock = max = <b>730 ps</b> (lw).</li>
+      <li>(c) Average = 0.25×730 + 0.10×700 + 0.45×480 + 0.15×480 + 0.05×240 = 182.5 + 70 + 216 + 72 + 12 = 552.5 ps.</li>
+      <li>Speedup = 730 / 552.5 ≈ <b>1.32×</b>. This is why the single-cycle design "violates make the common case fast": every instruction pays for lw.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="L4" data-topic="pipe" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">L4</span><span class="badge challenge">Challenge</span><span class="badge">Forwarding unit</span><span class="badge flag">★ Ch4 p81–83 "how do we detect when to forward?"</span></div>
+  <div class="prompt"><p>(a) Write the EX-hazard and MEM-hazard conditions for ForwardA. (b) For this sequence, what is ForwardA when the 3rd instruction is in EX, and why does the MEM condition need an extra clause?</p>
+<pre><code>add $1, $1, $2
+add $1, $1, $3
+add $1, $1, $4</code></pre>
+  <p>(c) Why do the conditions check Rd ≠ 0?</p></div>
+  <textarea class="tall" data-k="L4"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Conditions</span><b>EX hazard</b>: if (EX/MEM.RegWrite and EX/MEM.RegisterRd ≠ 0 and EX/MEM.RegisterRd = ID/EX.RegisterRs) → ForwardA = 10.<br><b>MEM hazard</b>: if (MEM/WB.RegWrite and MEM/WB.RegisterRd ≠ 0 and <i>not (EX hazard for Rs)</i> and MEM/WB.RegisterRd = ID/EX.RegisterRs) → ForwardA = 01.<br>Otherwise ForwardA = 00 (register file). ForwardB is the same with Rt.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>When instruction 3 is in EX, instruction 2 is in MEM (EX/MEM.Rd = $1) and instruction 1 is in WB (MEM/WB.Rd = $1). Both match Rs = $1.</li>
+      <li>The correct value is the <b>most recent</b> one, from instruction 2. So ForwardA = <b>10</b> (from EX/MEM).</li>
+      <li>Without the "not EX hazard" clause, both conditions would fire and the MEM path could select instruction 1's older, stale $1. The clause gives the EX stage priority.</li>
+      <li>(c) $zero is hard-wired to 0. An instruction like <code>add $0,$1,$2</code> computes a non-zero result, but $0 must still read as 0, so it must never be forwarded.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="L6" data-topic="pipe" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">L6</span><span class="badge challenge">Challenge</span><span class="badge">Forwarding variants</span><span class="badge flag">★ Ch4 p92 Q1–Q3 (ALU-ALU only / MEM-ALU only, handwritten) · Ex 4.9.5</span></div>
+  <div class="prompt"><p>5-stage pipeline, register file written in the first half of a cycle and read in the second half:</p>
+<pre><code>I1: add $t1, $t2, $t3
+I2: lw  $t4, 0($t1)
+I3: sub $t5, $t4, $t1
+I4: or  $t6, $t5, $t4</code></pre>
+  <p>Find the total cycles with (a) full forwarding, (b) ALU-ALU forwarding only (EX/MEM → EX), (c) MEM-ALU forwarding only (MEM/WB → EX), (d) no forwarding. Show where the stalls go.</p></div>
+  <textarea class="tall" data-k="L6"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Rules</span>An ALU result is ready at the end of the producer's EX. Through <b>EX/MEM → EX</b> it reaches the next instruction's EX with 0 stalls. Through <b>MEM/WB → EX</b> it arrives one cycle later, so an adjacent consumer needs 1 stall. A load value is ready at the end of MEM, so it is only forwardable through MEM/WB (1 stall minimum). Without forwarding, the consumer's ID must be in the producer's WB cycle or later. Total = 4 + 4 + stalls.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Dependences: I1→I2 ($t1, adjacent ALU), I1→I3 ($t1, distance 2), I2→I3 ($t4, adjacent <i>load</i>), I3→I4 ($t5, adjacent ALU), I2→I4 ($t4, distance 2).</li>
+      <li>(a) Full: I1→I2 forwards EX/MEM (0). I2→I3 is load-use (1 stall, MEM/WB). I3→I4 forwards EX/MEM (0). I2→I4 is covered by the register file (lw WB in CC6 = I4 ID in CC6). Total = 8 + 1 = <b>9 cycles</b>.</li>
+      <li>(b) ALU-ALU only: I1→I2 0 stalls. The load value can only come from the register file: I2 WB is in CC6, so I3 must be in ID in CC6 instead of CC4 → <b>2 stalls</b>. I3→I4 0 stalls. Total = 8 + 2 = <b>10 cycles</b>.</li>
+      <li>(c) MEM-ALU only: I1→I2 needs MEM/WB → <b>1 stall</b> (as on your slide: "1 stall cycle because ALU-ALU forwarding isn't available"). I2→I3 load-use <b>1 stall</b>. I3→I4 has no ALU-ALU path → <b>1 stall</b>. Total = 8 + 3 = <b>11 cycles</b>.</li>
+      <li>(d) None: every adjacent dependence needs 2 NOPs: I1→I2, I2→I3 and I3→I4 → 6 stalls. Total = 8 + 6 = <b>14 cycles</b>.</li>
+    </ol>
+    <table class="mono"><tr><th>Config</th><th>Stalls</th><th>Cycles</th></tr><tr><td>Full</td><td>1</td><td>9</td></tr><tr><td>ALU-ALU only</td><td>2</td><td>10</td></tr><tr><td>MEM-ALU only</td><td>3</td><td>11</td></tr><tr><td>None</td><td>6</td><td>14</td></tr></table>
+  </div>
+</article>
+
+<article class="q" id="L10" data-topic="pipe" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">L10</span><span class="badge challenge">Challenge</span><span class="badge">Pipeline variants</span><span class="badge flag">★ Ch4 p95 your note "may come with 5 instead of 4" (other stage counts)</span></div>
+  <div class="prompt"><p>A 6-stage pipeline splits memory access: <b>IF | ID | EX | M1 | M2 | WB</b>. The register file writes in the first half of a cycle and reads in the second half. (a) Without forwarding, how many NOPs are needed between a producer and a dependent instruction at distance 1, 2, 3 and 4? (b) With full forwarding, how many stalls does a load-use pair need, given the load data is ready at the end of M2? (c) How many stalls does an ALU→ALU adjacent pair need? (d) How many cycles do 10 independent instructions take?</p></div>
+  <textarea data-k="L10"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">General method (works for any number of stages)</span>Put the producer's IF in cycle 1 and find the cycle where its value becomes available. Without forwarding, the consumer's <b>ID</b> must be in the producer's WB cycle or later. With forwarding, the consumer's <b>EX</b> must come after the stage that produces the value. Stalls = required position − normal position. Pipeline time = N + k − 1.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Producer: IF1 ID2 EX3 M1₄ M2₅ <b>WB6</b>.</li>
+      <li>(a) The consumer at distance d normally has ID in cycle d + 2 but needs ID ≥ 6 → NOPs = 6 − (d + 2) = 4 − d. Distance 1 → <b>3</b>, 2 → <b>2</b>, 3 → <b>1</b>, 4 → <b>0</b>. Compare: 5-stage = 2/1/0, 4-stage = 1/0.</li>
+      <li>(b) The load value is ready at the end of M2 (cycle 5), so the consumer's EX must be in cycle 6 or later. An adjacent consumer normally has EX in cycle 4 → <b>2 stalls</b>.</li>
+      <li>(c) An ALU result is ready at the end of EX (cycle 3), and the adjacent consumer's EX is in cycle 4 → <b>0 stalls</b>.</li>
+      <li>(d) 10 + 6 − 1 = <b>15 cycles</b>.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C9" data-topic="cache" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">C9</span><span class="badge challenge">Challenge</span><span class="badge">Cache organization</span><span class="badge flag">★ Ch5 p33–34 address subdivision · p52 4-way organization</span></div>
+  <div class="prompt"><p>32-bit byte addresses. A <b>4-way set-associative</b> cache has <b>32 KiB of data</b> and <b>8-word blocks</b>. Find (a) the number of blocks and sets, (b) the offset, index and tag bits, (c) the total storage bits including valid bits, and (d) the comparator and multiplexer hardware. (e) How would the tag size change if it were direct-mapped?</p></div>
+  <textarea data-k="C9"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Formulas</span>#blocks = data size / block size. #sets = #blocks / ways. Index bits = log₂(#sets). Offset bits = log₂(block size in bytes). Tag = 32 − index − offset. Total bits = #blocks × (block data bits + tag + 1 valid).</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>Block = 8 words × 4 B = 32 B. (a) #blocks = 32 KiB / 32 B = 2¹⁵ / 2⁵ = <b>1024</b>. #sets = 1024 / 4 = <b>256</b>.</li>
+      <li>(b) Offset = log₂ 32 = <b>5</b> (3 word + 2 byte). Index = log₂ 256 = <b>8</b>. Tag = 32 − 8 − 5 = <b>19</b>.</li>
+      <li>(c) Bits per block = 256 data + 19 tag + 1 valid = 276. Total = 1024 × 276 = <b>282,624 bits = 276 Kibit</b>.</li>
+      <li>(d) <b>4 tag comparators</b> (all ways in the selected set are searched at once) and a <b>4-to-1 mux</b> to pick the hit way's data.</li>
+      <li>(e) Direct-mapped: 1024 sets → index 10 → tag = 32 − 10 − 5 = <b>17</b>. Each doubling of associativity moves one bit from index to tag.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="q" id="C10" data-topic="cache" data-level="challenge" data-flag="1">
+  <div class="qhead"><span class="qid">C10</span><span class="badge challenge">Challenge</span><span class="badge">Cache tradeoffs</span><span class="badge flag">★ Ch5 p35 miss rate vs block size · p38 write-back (highlighted)</span></div>
+  <div class="prompt"><p>(a) A 4 KiB cache can use 16-byte or 256-byte blocks. How many blocks does each have? Using the miss-rate vs. block-size graph, explain why the miss rate first falls and then rises as blocks grow. (b) A loop stores to the same word 50 times before its block is evicted. How many memory writes does write-through cause, and how many does write-back cause? What extra bit does write-back need?</p></div>
+  <textarea data-k="C10"></textarea>
+  <div class="actions"><button class="solbtn">Show solution</button><label><input type="checkbox" class="done"> Mark done</label></div>
+  <div class="sol" hidden>
+    <div class="rule"><span class="t">Principles</span>Larger blocks exploit <b>spatial locality</b>. In a fixed-size cache they also mean <b>fewer blocks</b>, so more competition and conflict, plus a larger miss penalty because there is more data to transfer. Write-through: memory is updated on every write. Write-back: memory is updated once, when a modified block is replaced.</div>
+    <span class="steps-t">Step by step</span>
+    <ol class="steps">
+      <li>(a) 4096 / 16 = <b>256 blocks</b>. 4096 / 256 = <b>16 blocks</b>.</li>
+      <li>Going from small to medium blocks, each miss brings in neighbouring words that are used soon, so the miss rate drops.</li>
+      <li>With very large blocks in a small cache, there are so few blocks that useful data gets evicted before it is reused, so the miss rate rises again (the upturn of the 4K curve on p35). The penalty per miss grows too.</li>
+      <li>(b) Write-through: <b>50</b> memory writes, one per store. Write-back: <b>1</b> block write, when the dirty block is evicted.</li>
+      <li>Write-back needs a <b>dirty (modified) bit</b> per block, to know whether eviction must write the block back.</li>
+    </ol>
+  </div>
+</article>
+
+</main>
+
+<div class="modal" id="modal"><div class="box">
+  <h3 style="margin:.2rem 0 .5rem">Your answers</h3>
+  <p class="note why" id="modalNote">Copied to the clipboard. Paste it into the chat to get graded.</p>
+  <textarea id="exportText" readonly></textarea>
+  <div class="actions"><button id="copyAgain" class="primary">Copy</button><button id="closeModal">Close</button></div>
+</div></div>
+
+<script>
+(function(){
+  const P='cse320-bank-v1:';
+  const THEME_KEY='cse320-mock-v1:theme'; // shared with mock_exam.html
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const set=(k,v)=>{try{(v===''||v==null)?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+  const qs=[...document.querySelectorAll('.q')];
+
+  // persistence: textareas + done checkboxes
+  qs.forEach(q=>{
+    const ta=q.querySelector('textarea[data-k]');
+    if(ta){const v=get(P+ta.dataset.k); if(v!=null) ta.value=v;
+      ta.addEventListener('input',()=>{set(P+ta.dataset.k,ta.value); updateProgress();});}
+    const cb=q.querySelector('.done');
+    if(cb){cb.checked=get(P+'done:'+q.id)==='1'; q.classList.toggle('isdone',cb.checked);
+      cb.addEventListener('change',()=>{set(P+'done:'+q.id,cb.checked?'1':''); q.classList.toggle('isdone',cb.checked); updateProgress(); applyFilters();});}
+  });
+
+  // solutions toggle
+  document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',()=>{
+    const s=b.closest('.q').querySelector('.sol'); s.hidden=!s.hidden; b.textContent=s.hidden?'Show solution':'Hide solution';
+  }));
+
+  // filters
+  let topics=new Set(['all']), levels=new Set(['all']);
+  function chipGroup(attr,setRef){
+    document.querySelectorAll('.chip[data-'+attr+']').forEach(c=>c.addEventListener('click',()=>{
+      const v=c.dataset[attr];
+      if(v==='all'){setRef.clear(); setRef.add('all');}
+      else{setRef.delete('all'); setRef.has(v)?setRef.delete(v):setRef.add(v); if(!setRef.size) setRef.add('all');}
+      document.querySelectorAll('.chip[data-'+attr+']').forEach(x=>x.classList.toggle('on',setRef.has(x.dataset[attr])));
+      applyFilters();
+    }));
+  }
+  chipGroup('topic',topics); chipGroup('level',levels);
+  const hideDone=document.getElementById('hideDone'), flagOnly=document.getElementById('flagOnly');
+  hideDone.addEventListener('change',applyFilters); flagOnly.addEventListener('change',applyFilters);
+  function applyFilters(){
+    let shown=0;
+    qs.forEach(q=>{
+      const ok=(topics.has('all')||topics.has(q.dataset.topic))&&(levels.has('all')||levels.has(q.dataset.level))
+        &&!(hideDone.checked&&q.querySelector('.done').checked)&&!(flagOnly.checked&&q.dataset.flag!=='1');
+      q.classList.toggle('hidden',!ok); if(ok) shown++;
+    });
+    document.querySelectorAll('.sec-head[data-sec]').forEach(h=>{
+      const any=qs.some(q=>q.dataset.level===h.dataset.sec&&!q.classList.contains('hidden'));
+      h.classList.toggle('hidden',!any);
+    });
+    document.getElementById('count').textContent='Showing '+shown+' of '+qs.length;
+  }
+
+  function updateProgress(){
+    const done=qs.filter(q=>q.querySelector('.done').checked).length;
+    const worked=qs.filter(q=>{const t=q.querySelector('textarea[data-k]');return t&&t.value.trim();}).length;
+    document.getElementById('progress').textContent='Done '+done+'/'+qs.length+' · Attempted '+worked;
+  }
+
+  // reset
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    if(!confirm('Clear ALL your saved Test Bank answers and done-marks?')) return;
+    try{Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>localStorage.removeItem(k));}catch(e){}
+    qs.forEach(q=>{const t=q.querySelector('textarea[data-k]'); if(t) t.value='';
+      const c=q.querySelector('.done'); c.checked=false; q.classList.remove('isdone');
+      q.querySelector('.sol').hidden=true; q.querySelector('.solbtn').textContent='Show solution';});
+    updateProgress(); applyFilters();
+  });
+
+  // export
+  const modal=document.getElementById('modal'), ta=document.getElementById('exportText'), note=document.getElementById('modalNote');
+  function buildExport(){
+    let out='CSE320 Test Bank, my answers\n';
+    qs.forEach(q=>{const t=q.querySelector('textarea[data-k]');
+      if(t&&t.value.trim()) out+='\n== '+q.id+' ('+q.dataset.level+', '+q.dataset.topic+') ==\n'+t.value.trim()+'\n';});
+    return out;
+  }
+  function copy(){ta.select();
+    const ok=()=>note.textContent='Copied to the clipboard. Paste it into the chat to get graded.';
+    const no=()=>note.textContent='Select all the text below and copy it manually (Ctrl+C).';
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(ta.value).then(ok,()=>{try{document.execCommand('copy')?ok():no()}catch(e){no()}});
+    else{try{document.execCommand('copy')?ok():no()}catch(e){no()}}}
+  document.getElementById('exportBtn').addEventListener('click',()=>{ta.value=buildExport(); modal.classList.add('show'); copy();});
+  document.getElementById('copyAgain').addEventListener('click',copy);
+  document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+  modal.addEventListener('click',e=>{if(e.target===modal) modal.classList.remove('show');});
+
+  // theme (shared with mock exam)
+  const root=document.documentElement, st=get(THEME_KEY);
+  if(st) root.dataset.theme=st; else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme='dark';
+  document.getElementById('themeBtn').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'; set(THEME_KEY,root.dataset.theme);});
+
+  updateProgress(); applyFilters();
+})();
+</script>
+</body>
+</html>
